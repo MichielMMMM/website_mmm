@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { PageHeader, SiteFooter, SiteHeader, StatCard } from "@/components/site-shell";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const systems = [
   {
-    name: "MMM Premie Collector Plus",
+    name: "Premie Collector Plus",
     status: "Actief",
     description:
       "Een indexgebaseerd volgsysteem met vaste uitgangspunten, bandbreedtes en risicobeheer.",
@@ -38,7 +43,7 @@ export default function WerkwijzePage() {
         <PageHeader
           eyebrow="Werkwijze"
           title="Een consistent, transparant systeem met duidelijke risico-randvoorwaarden."
-          description="MakeMoreMoney werkt met een vaste en systematische aanpak. Het systeem is niet gebaseerd op het voortdurend voorspellen van stijgende of dalende markten."
+          description="Double Digit Strategies werkt met een vaste en systematische aanpak. Het systeem is niet gebaseerd op het voortdurend voorspellen van stijgende of dalende markten."
         />
 
         <div className="grid gap-6 md:grid-cols-3">

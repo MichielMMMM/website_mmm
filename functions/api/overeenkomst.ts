@@ -97,7 +97,7 @@ async function notifyCustomer(env: Environment, data: StoredAgreement) {
       : `Geachte heer/mevrouw ${data.last_name},`;
     const documents = [
       { label: `De ${data.document_name}`, url: `https://makemoremoney.nl${agreement.documentPath}` },
-      { label: "De algemene voorwaarden van MakeMoreMoney", url: `https://makemoremoney.nl${generalTerms.path}` },
+      { label: "De algemene voorwaarden van Double Digit Strategies", url: `https://makemoremoney.nl${generalTerms.path}` },
     ];
     const documentList = documents.map(({ label, url }) => `- ${label}: ${url}`).join("\n");
     const paragraphs = [
@@ -129,13 +129,13 @@ async function notifyCustomer(env: Environment, data: StoredAgreement) {
               `Bevestigingsnummer: ${data.confirmation_number}`,
             ].join("\n"),
             "Met vriendelijke groet,",
-            "MakeMoreMoney",
+            "Double Digit Strategies",
           ];
     const result = await transport.sendMail({
           to: data.email,
           bcc: notificationRecipient,
-          from: { name: "MakeMoreMoney", address: notificationSender },
-          subject: "Bevestiging MakeMoreMoney-abonnement en overeenkomst",
+          from: { name: "Double Digit Strategies", address: notificationSender },
+          subject: "Bevestiging Double Digit Strategies-abonnement en overeenkomst",
           text: paragraphs.join("\n\n"),
           html: paragraphs.map((paragraph) => paragraph === documentList
             ? `<ul>${documents.map(({ label, url }) => `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join("")}</ul>`
@@ -217,7 +217,7 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
 
   if (request.method === "POST") {
     if (request.headers.get("Origin") !== new URL(request.url).origin) {
-      return json({ message: "Verzend het formulier vanaf de MakeMoreMoney-website." }, 403);
+      return json({ message: "Verzend het formulier vanaf de Double Digit Strategies-website." }, 403);
     }
     if (request.headers.get("Content-Type")?.split(";")[0].trim() !== "application/json") {
       return json({ message: "Ongeldig formulierformaat." }, 415);
@@ -313,7 +313,7 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
     ).run();
     if (!result.success || result.meta.changes < 1) {
       console.error("agreement_insert_not_confirmed");
-      return json({ message: "De registratie is niet bevestigd. Neem contact op met MakeMoreMoney." }, 503);
+      return json({ message: "De registratie is niet bevestigd. Neem contact op met Double Digit Strategies." }, 503);
     }
   } catch {
     console.error("agreement_storage_failed");
@@ -333,11 +333,11 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
     `).bind(id).first<StoredAgreement>();
   } catch {
     console.error("agreement_email_record_read_failed");
-    return json({ message: "Uw registratie is opgeslagen, maar het bevestigingsnummer kon niet worden opgehaald. Neem contact op met MakeMoreMoney en verzend niet opnieuw." }, 503);
+    return json({ message: "Uw registratie is opgeslagen, maar het bevestigingsnummer kon niet worden opgehaald. Neem contact op met Double Digit Strategies en verzend niet opnieuw." }, 503);
   }
   if (!stored || !isConfirmationNumber(stored.confirmation_number)) {
     console.error("agreement_confirmation_number_missing");
-    return json({ message: "Uw registratie is opgeslagen, maar het bevestigingsnummer is niet bevestigd. Neem contact op met MakeMoreMoney en verzend niet opnieuw." }, 503);
+    return json({ message: "Uw registratie is opgeslagen, maar het bevestigingsnummer is niet bevestigd. Neem contact op met Double Digit Strategies en verzend niet opnieuw." }, 503);
   }
   notificationStatus = await notifyCustomer(env, stored);
   let notificationRecorded = false;
@@ -352,7 +352,7 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
   }
   const notificationWarning = !notificationRecorded ||
     notificationStatus !== "queued"
-    ? "Uw registratie is opgeslagen, maar de verzending van uw bevestigingsmail of de kopie aan MakeMoreMoney is niet bevestigd. Verzend het formulier niet opnieuw."
+    ? "Uw registratie is opgeslagen, maar de verzending van uw bevestigingsmail of de kopie aan Double Digit Strategies is niet bevestigd. Verzend het formulier niet opnieuw."
     : undefined;
   return json({ confirmationNumber: stored.confirmation_number, acceptedAt, notificationStatus, notificationWarning }, 201);
 }

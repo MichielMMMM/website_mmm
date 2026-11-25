@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader, SiteFooter, SiteHeader } from "@/components/site-shell";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function ResultatenPage() {
   return (

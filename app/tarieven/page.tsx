@@ -1,7 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { PricingCalculator } from "@/components/pricing-calculator";
 import { PageHeader, SiteFooter, SiteHeader } from "@/components/site-shell";
-import { pricingConfig } from "@/lib/pricing";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const faqItems = [
   {
@@ -22,11 +26,11 @@ const faqItems = [
   },
   {
     question: "Waar staat mijn geld?",
-    answer: "Het geld staat op de eigen beleggingsrekening van de deelnemer. MakeMoreMoney heeft geen toegang tot het beleggingskapitaal dat u inzet.",
+    answer: "Het geld staat op de eigen beleggingsrekening van de deelnemer. Double Digit Strategies heeft geen toegang tot het beleggingskapitaal dat u inzet.",
   },
   {
-    question: "Heeft MakeMoreMoney toegang tot mijn geld?",
-    answer: "Nee. Transacties vinden plaats via de eigen beleggingsrekening van de deelnemer. MakeMoreMoney heeft geen toegang tot het eigen vermogen van de deelnemer.",
+    question: "Heeft Double Digit Strategies toegang tot mijn geld?",
+    answer: "Nee. Transacties vinden plaats via de eigen beleggingsrekening van de deelnemer. Double Digit Strategies heeft geen toegang tot het eigen vermogen van de deelnemer.",
   },
   {
     question: "Wat betaal ik per maand?",
@@ -58,18 +62,18 @@ const faqItems = [
   },
   {
     question: "Hoe kan ik het abonnement opzeggen?",
-    answer: "[Nog definitief vast te stellen door MakeMoreMoney]",
+    answer: "[Nog definitief vast te stellen]",
   },
   {
-    question: "Geeft MakeMoreMoney persoonlijk beleggingsadvies?",
-    answer: "Nee. MakeMoreMoney geeft geen persoonlijk beleggingsadvies. Deelnemers blijven zelf verantwoordelijk voor hun beslissing om deel te nemen.",
+    question: "Geeft Double Digit Strategies persoonlijk beleggingsadvies?",
+    answer: "Nee. Double Digit Strategies geeft geen persoonlijk beleggingsadvies. Deelnemers blijven zelf verantwoordelijk voor hun beslissing om deel te nemen.",
   },
   {
-    question: "Wat gebeurt er met mijn rekening als MakeMoreMoney stopt?",
+    question: "Wat gebeurt er met mijn rekening als Double Digit Strategies stopt?",
     answer: "De deelnemer blijft eigenaar van de eigen beleggingsrekening. De wijze waarop toegang en informatie worden geregeld, wordt in de juiste contractuele documenten uitgelegd.",
   },
   {
-    question: "Waarom werkt MakeMoreMoney met factoren?",
+    question: "Waarom werkt het volgsysteem met factoren?",
     answer: "Factoren helpen om de werkwijze helder te structureren en de matching tussen kapitaal, risico en abonnementsprijs begrijpelijk te houden.",
   },
   {

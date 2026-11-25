@@ -98,7 +98,7 @@ export default function WorkInProgressPage() {
             color: "#cbd5e1",
           }}
         >
-          De nieuwe homepage van MakeMoreMoney komt binnenkort online. We werken nu aan de definitieve versie van de site en houden deze pagina tijdelijk open als placeholder.
+          De nieuwe homepage van Double Digit Strategies komt binnenkort online. We werken nu aan de definitieve versie van de site en houden deze pagina tijdelijk open als placeholder.
         </p>
       </div>
     </main>

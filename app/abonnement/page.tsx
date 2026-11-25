@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { PageHeader, SiteFooter, SiteHeader } from "@/components/site-shell";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function SubscriptionPage() {
   return (

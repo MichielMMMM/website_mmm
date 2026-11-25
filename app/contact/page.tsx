@@ -8,7 +8,7 @@ export default function ContactPage() {
         <PageHeader
           eyebrow="Contact"
           title="Plan een vrijblijvende kennismaking."
-          description="Wij luisteren eerst naar jouw situatie en geven uitleg over de manier waarop het volgsysteem werkt, zonder een persoonlijke aanbeveling te geven."
+          description="Wij luisteren eerst naar uw situatie en geven uitleg over Premie Collector – Signaaldienst, zonder een persoonlijke beleggingsaanbeveling te geven."
         />
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">

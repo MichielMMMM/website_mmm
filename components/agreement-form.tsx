@@ -176,7 +176,7 @@ export function AgreementForm() {
           !("confirmationNumber" in result) || typeof result.confirmationNumber !== "string" ||
           !isConfirmationNumber(result.confirmationNumber) ||
           !("acceptedAt" in result) || typeof result.acceptedAt !== "string") {
-        setError("Er is geen geldige ontvangstbevestiging ontvangen. Neem contact op met MakeMoreMoney voordat u opnieuw verzendt.");
+        setError("Er is geen geldige ontvangstbevestiging ontvangen. Neem contact op met Double Digit Strategies voordat u opnieuw verzendt.");
         return;
       }
       setReceipt({
@@ -188,7 +188,7 @@ export function AgreementForm() {
       setAccepted(false);
       setSubscriptionAccepted(false);
     } catch {
-      setError("Er is geen ontvangstbevestiging ontvangen. Controleer uw verbinding. Bij twijfel of uw akkoord is geregistreerd, neem contact op met MakeMoreMoney.");
+      setError("Er is geen ontvangstbevestiging ontvangen. Controleer uw verbinding. Bij twijfel of uw akkoord is geregistreerd, neem contact op met Double Digit Strategies.");
     } finally {
       sending.current = false;
       setPending(false);
@@ -335,7 +335,7 @@ export function AgreementForm() {
           </label>
           <label className="flex items-start gap-3 text-sm leading-6 text-slate-300">
             <input name="generalTermsAccepted" type="checkbox" required checked={generalTermsAccepted} onChange={(event) => setGeneralTermsAccepted(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300" />
-            <span>Ik heb de <a href={generalTerms.path} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-300 underline! underline-offset-4 hover:text-emerald-200">Algemene Voorwaarden MakeMoreMoney</a> gelezen en ga hiermee akkoord.</span>
+            <span>Ik heb de <a href={generalTerms.path} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-300 underline! underline-offset-4 hover:text-emerald-200">Algemene Voorwaarden Double Digit Strategies</a> gelezen en ga hiermee akkoord.</span>
           </label>
           <button type="submit" disabled={!accepted || !generalTermsAccepted || !subscriptionAccepted || !subscription || !available || pending} className={`${buttonClass} w-full sm:w-auto`}>
             {pending ? "Akkoord registreren..." : subscription

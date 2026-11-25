@@ -1,20 +1,20 @@
 export const agreement = {
   id: "copy-trading-v1.1-2026-11-07-consent-v2",
-  name: "Copy Trading Raamovereenkomst MakeMoreMoney",
+  name: "Copy Trading Raamovereenkomst Double Digit Strategies",
   version: "1.1",
   date: "07-11-2026",
   documentPath: "/documenten/copy-trading-raamovereenkomst-makemoremoney-v1.1.pdf",
   consentText:
-    "Ik heb de Copy Trading Raamovereenkomst MakeMoreMoney gelezen en ga hiermee akkoord.",
+    "Ik heb de Copy Trading Raamovereenkomst Double Digit Strategies gelezen en ga hiermee akkoord.",
 } as const;
 
 export const generalTerms = {
   id: "general-terms-v1.1-2026-11-07",
-  name: "Algemene Voorwaarden MakeMoreMoney",
+  name: "Algemene Voorwaarden Double Digit Strategies",
   version: "1.1",
   date: "7-11-2026",
   path: "/documenten/algemene-voorwaarden-makemoremoney-v1.1.pdf",
-  consentText: "Ik heb de Algemene Voorwaarden MakeMoreMoney gelezen en ga hiermee akkoord.",
+  consentText: "Ik heb de Algemene Voorwaarden Double Digit Strategies gelezen en ga hiermee akkoord.",
 } as const;
 
 export const subscriptionStrategy = "Premie Collector Plus – volgsysteem";

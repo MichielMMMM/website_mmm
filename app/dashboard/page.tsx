@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { PageHeader, SiteFooter, SiteHeader, StatCard } from "@/components/site-shell";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const cards = [
   { value: "AEX", label: "Index", detail: "Het huidige systeem is gebaseerd op de AEX-index." },

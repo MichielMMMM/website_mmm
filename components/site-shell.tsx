@@ -1,12 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/werkwijze", label: "Werkwijze" },
-  { href: "/resultaten", label: "Resultaten" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/tarieven", label: "Tarieven" },
-  { href: "/abonnement", label: "Abonnement" },
+  { href: "/premie-collector-signaaldienst", label: "Premie Collector" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -15,13 +12,14 @@ export function SiteHeader({ current }: { current?: string }) {
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-sm font-black text-slate-950 shadow-lg shadow-emerald-500/30">
-            M
-          </div>
-          <div>
-            <div className="text-lg font-bold tracking-tight text-white">MakeMoreMoney</div>
-            <div className="text-[10px] uppercase tracking-[0.22em] text-slate-400">Private investing</div>
-          </div>
+          <Image
+            src="/logo/logo1.0.png"
+            alt="Double Digit Strategies"
+            width={1536}
+            height={1024}
+            className="h-12 w-auto"
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -96,12 +94,13 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
         <div>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-sm font-black text-slate-950">
-              M
-            </div>
-            <div>
-              <div className="text-lg font-bold text-white">MakeMoreMoney</div>
-            </div>
+            <Image
+              src="/logo/logo1.0.png"
+              alt="Double Digit Strategies"
+              width={1536}
+              height={1024}
+              className="h-14 w-auto"
+            />
           </div>
           <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">
             Transparant meeliften op een bewezen beleggingsaanpak voor particuliere beleggers die duurzame rendementen willen opbouwen.
@@ -133,7 +132,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-slate-800">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 text-sm text-slate-500 sm:px-6 lg:px-8">
-          <span>© 2026 MakeMoreMoney</span>
+          <span>© 2026 Double Digit Strategies</span>
           <span>Vastgoed, aandelen &amp; duurzame groei</span>
         </div>
       </div>

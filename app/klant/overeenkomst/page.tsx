@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { AgreementForm } from "@/components/agreement-form";
 import { PageHeader } from "@/components/site-shell";
 
 export const metadata: Metadata = {
-  title: "Bevestig uw MakeMoreMoney-abonnement",
-  description: "Overeenkomst bevestigen voor bestaande MakeMoreMoney-klanten. Uw bestaande koppeling blijft ongewijzigd.",
+  title: "Bevestig uw Double Digit Strategies-abonnement",
+  description: "Overeenkomst bevestigen voor bestaande Double Digit Strategies-klanten. Uw bestaande koppeling blijft ongewijzigd.",
   robots: { index: false, follow: false },
 };
 
@@ -13,14 +14,13 @@ export default function AgreementPage() {
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800/80 bg-slate-950/80">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-5 sm:px-6 lg:px-8">
-          <div aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-sm font-black text-slate-950 shadow-lg shadow-emerald-500/30">M</div>
-          <span className="text-lg font-bold tracking-tight text-white">MakeMoreMoney</span>
+          <Image src="/logo/logo1.0.png" alt="Double Digit Strategies" width={1536} height={1024} className="h-12 w-auto" />
         </div>
       </header>
       <main className="mx-auto max-w-3xl break-words px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <PageHeader
           eyebrow="Voor bestaande klanten"
-          title="Bevestig uw MakeMoreMoney-abonnement"
+          title="Bevestig uw Double Digit Strategies-abonnement"
           description="Uw MEXEM-rekening is al gekoppeld aan TradeConnector. U hoeft deze koppeling niet opnieuw uit te voeren."
         />
         <p className="-mt-4 mb-8 text-lg leading-8 text-slate-300">
@@ -31,7 +31,7 @@ export default function AgreementPage() {
           Beleggen brengt risico’s met zich mee. Transacties die via het automatisch volgen op uw beleggingsrekening plaatsvinden, komen voor uw eigen rekening en risico. Historische resultaten bieden geen garantie voor toekomstige resultaten.
         </aside>
       </main>
-      <footer className="border-t border-slate-800 px-4 py-6 text-center text-sm text-slate-500">© MakeMoreMoney</footer>
+      <footer className="border-t border-slate-800 px-4 py-6 text-center text-sm text-slate-500">© Double Digit Strategies</footer>
     </div>
   );
 }

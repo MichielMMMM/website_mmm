@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MakeMoreMoney | Beleggen met vertrouwen",
-  description: "Professionele website voor particuliere beleggers die transparant willen meeliften op een bewezen beleggingsaanpak.",
+  title: "Double Digit Strategies | Systematische beleggingstrategieën",
+  description: "Double Digit Strategies presenteert systematische beleggingstrategieën voor particuliere beleggers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

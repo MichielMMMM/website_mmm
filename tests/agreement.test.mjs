@@ -67,7 +67,7 @@ test("validation requires explicit consent, current document and valid fields", 
   assert.equal(validateAgreement(oldInput).data.salutation, "neutraal");
   assert.equal(agreement.version, "1.1");
   assert.equal(agreement.date, "07-11-2026");
-  assert.equal(agreement.consentText, "Ik heb de Copy Trading Raamovereenkomst MakeMoreMoney gelezen en ga hiermee akkoord.");
+  assert.equal(agreement.consentText, "Ik heb de Copy Trading Raamovereenkomst Double Digit Strategies gelezen en ga hiermee akkoord.");
   assert.equal(validateAgreement(validInput).valid, true);
   for (const accepted of [false, undefined, "true", "on", 1, null]) {
     assert.equal(validateAgreement({ ...validInput, accepted }).valid, false);
@@ -269,11 +269,11 @@ test("independent PDOK lookup matches postcode, number and addition and permits 
 test("built HTML has exact robots directive and no discoverable links or sitemap entry", async () => {
   const html = await readFile(path.join(root, "out", "klant", "overeenkomst.html"), "utf8");
   assert.match(html, /<meta name="robots" content="noindex, nofollow"\s*\/?>/);
-  assert.match(html, /Bevestig uw MakeMoreMoney-abonnement/);
+  assert.match(html, /Bevestig uw Double Digit Strategies-abonnement/);
   assert.match(html, /name="salutation"/);
   assert.match(html, /<option value="neutraal" selected="">Neutrale aanhef<\/option>/);
   assert.doesNotMatch(html, /Private investing|Plan een gesprek|hello@makemoremoney.nl|<nav\b|href="\/contact"/i);
-  assert.match(html, /© MakeMoreMoney/);
+  assert.match(html, /© Double Digit Strategies/);
   assert.doesNotMatch(html, /Het document opent in een nieuw tabblad/);
   assert.match(html, /U hoeft deze koppeling niet opnieuw uit te voeren/);
   assert.ok(html.replace(/<[^>]*>/g, "").includes(agreement.consentText));
@@ -290,7 +290,7 @@ test("built HTML has exact robots directive and no discoverable links or sitemap
   }
   assert.match(html, /<input(?=[^>]*name="generalTermsAccepted")(?=[^>]*required)[^>]*>/);
   assert.match(html, /href="\/documenten\/algemene-voorwaarden-makemoremoney-v1\.1\.pdf"[^>]*target="_blank"/);
-  assert.equal(generalTerms.consentText, "Ik heb de Algemene Voorwaarden MakeMoreMoney gelezen en ga hiermee akkoord.");
+  assert.equal(generalTerms.consentText, "Ik heb de Algemene Voorwaarden Double Digit Strategies gelezen en ga hiermee akkoord.");
   assert.doesNotMatch(html, /Beleggingsrekening|MEXEM-rekeningnummer|name="accountNumber"/);
   assert.doesNotMatch(html, /<p[^>]*>Versie /);
   assert.ok(!html.includes(subscriptionTerms));
@@ -303,7 +303,7 @@ test("built HTML has exact robots directive and no discoverable links or sitemap
     const otherHtml = await readFile(path.join(root, "out", `${route}.html`), "utf8");
     assert.doesNotMatch(otherHtml, /href=["']\/klant\/overeenkomst/);
     if (route === "contact") {
-      assert.match(otherHtml, /Private investing/);
+      assert.match(otherHtml, /Double Digit Strategies/);
       assert.match(otherHtml, /Plan een gesprek/);
       assert.match(otherHtml, /hello@makemoremoney.nl/);
     }
@@ -405,8 +405,8 @@ test("Hostnet notification requires TLS, follows storage and handles failures wi
       assert.equal(stored, true);
       assert.equal(message.to, snapshot.email);
       assert.equal(message.bcc, "info@makemoremoney.nl");
-      assert.deepEqual(message.from, { name: "MakeMoreMoney", address: "info@makemoremoney.nl" });
-      assert.equal(message.subject, "Bevestiging MakeMoreMoney-abonnement en overeenkomst");
+      assert.deepEqual(message.from, { name: "Double Digit Strategies", address: "info@makemoremoney.nl" });
+      assert.equal(message.subject, "Bevestiging Double Digit Strategies-abonnement en overeenkomst");
       for (const text of [
         snapshot.salutation === "heer" ? "Geachte heer van Dijk,"
           : snapshot.salutation === "mevrouw" ? "Geachte mevrouw van Dijk," : "Geachte heer/mevrouw van Dijk,",
@@ -415,7 +415,7 @@ test("Hostnet notification requires TLS, follows storage and handles failures wi
         snapshot.document_name, snapshot.notes,
         "U heeft akkoord gegeven op:",
         `- De ${snapshot.document_name}: https://makemoremoney.nl${agreement.documentPath}`,
-        `- De algemene voorwaarden van MakeMoreMoney: https://makemoremoney.nl${generalTerms.path}`,
+        `- De algemene voorwaarden van Double Digit Strategies: https://makemoremoney.nl${generalTerms.path}`,
         "Aantal posities: 3", "€ 25.500", "€ 51 per maand", "€ 153 per drie maanden",
         "18-10-2026 om 13:00", subscriptionTerms, "Met vriendelijke groet,",
       ]) assert.ok(message.text.includes(text), `Missing stored mail content: ${text}`);
@@ -427,7 +427,7 @@ test("Hostnet notification requires TLS, follows storage and handles failures wi
       assert.ok(!message.text.includes(snapshot.subscription_consent_text));
       assert.doesNotMatch(message.text, /Documentversie:|Documentdatum:|stored-terms-version|stored-terms-date|Beste /);
       assert.match(message.html, /<ul><li><a href="https:\/\/makemoremoney.nl\/documenten\//);
-      assert.match(message.html, /<li><a href="https:\/\/makemoremoney.nl\/documenten\/algemene-voorwaarden-makemoremoney-v1\.1\.pdf">De algemene voorwaarden van MakeMoreMoney<\/a><\/li>/);
+      assert.match(message.html, /<li><a href="https:\/\/makemoremoney.nl\/documenten\/algemene-voorwaarden-makemoremoney-v1\.1\.pdf">De algemene voorwaarden van Double Digit Strategies<\/a><\/li>/);
       assert.match(message.html, /Voorbeeld &amp; &lt;bedrijf&gt;/);
       assert.doesNotMatch(message.html, /<bedrijf>/);
       assert.equal(message.text.match(/Aantal posities:/g).length, 1);
