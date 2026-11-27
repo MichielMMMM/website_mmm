@@ -1,0 +1,205 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import ts from "typescript";
+
+const root = process.cwd();
+const compileModule = (source, replacements = []) => {
+  let compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext },
+  }).outputText;
+  for (const [from, to] of replacements) compiled = compiled.replace(from, to);
+  return import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
+};
+
+const waitlistSource = await readFile(path.join(root, "lib", "waitlist.ts"), "utf8");
+const waitlistUrl = `data:text/javascript;base64,${Buffer.from(ts.transpileModule(waitlistSource, {
+  compilerOptions: { module: ts.ModuleKind.ESNext },
+}).outputText).toString("base64")}`;
+const { validateWaitlistInput, waitlistConsentText } = await import(waitlistUrl);
+const handlerSource = await readFile(path.join(root, "functions", "api", "interesselijst.ts"), "utf8");
+const { onRequest } = await compileModule(handlerSource, [
+  ['"../../lib/waitlist"', JSON.stringify(waitlistUrl)],
+]);
+
+const origin = "https://example.test";
+const validInput = {
+  fullName: "  Noor   Voorbeeld ",
+  email: " NOOR@EXAMPLE.TEST ",
+  optionsExperience: "some",
+  investmentAmount: "10000_to_25000",
+  investmentGoal: "supplementary_pension",
+  consent: true,
+  website: "",
+};
+
+function makeRequest(body, options = {}) {
+  const headers = new Headers({
+    Origin: origin,
+    "Content-Type": "application/json",
+    ...options.headers,
+  });
+  return new Request(`${origin}/api/wachtlijst`, {
+    method: options.method ?? "POST",
+    headers,
+    ...(body === undefined ? {} : { body: typeof body === "string" ? body : JSON.stringify(body) }),
+  });
+}
+
+function makeDatabase() {
+  const database = new DatabaseSync(":memory:");
+  return {
+    database,
+    env: {
+      AGREEMENTS_DB: {
+        prepare(sql) {
+          return {
+            bind(...values) {
+              return {
+                async run() {
+                  const result = database.prepare(sql).run(...values);
+                  return { success: true, meta: { changes: Number(result.changes) } };
+                },
+              };
+            },
+          };
+        },
+      },
+    },
+  };
+}
+
+test("waitlist validation normalizes name and email and requires explicit consent", () => {
+  assert.deepEqual(validateWaitlistInput(validInput), {
+    valid: true,
+    data: {
+      fullName: "Noor Voorbeeld",
+      email: "noor@example.test",
+      optionsExperience: "some",
+      investmentAmount: "10000_to_25000",
+      investmentGoal: "supplementary_pension",
+    },
+  });
+
+  for (const input of [
+    null,
+    { ...validInput, consent: false },
+    { ...validInput, fullName: " " },
+    { ...validInput, fullName: "a".repeat(201) },
+    { ...validInput, email: "not-an-email" },
+    { ...validInput, optionsExperience: "unknown" },
+    { ...validInput, investmentAmount: "unknown" },
+    { ...validInput, investmentGoal: "unknown" },
+    { ...validInput, website: "spam" },
+  ]) {
+    assert.equal(validateWaitlistInput(input).valid, false);
+  }
+});
+
+test("waitlist endpoint rejects disallowed methods, origins, content types, and oversized payloads", async () => {
+  const env = {};
+  const methodResponse = await onRequest({ request: makeRequest(undefined, { method: "GET" }), env });
+  assert.equal(methodResponse.status, 405);
+  assert.equal(methodResponse.headers.get("Allow"), "POST");
+
+  assert.equal((await onRequest({
+    request: makeRequest(validInput, { headers: { Origin: "https://attacker.test" } }),
+    env,
+  })).status, 403);
+  assert.equal((await onRequest({
+    request: makeRequest(validInput, { headers: { "Content-Type": "text/plain" } }),
+    env,
+  })).status, 415);
+
+  const oversized = await onRequest({ request: makeRequest("x".repeat(4097)), env });
+  assert.equal(oversized.status, 413);
+});
+
+test("waitlist endpoint requires valid input and an available database", async (context) => {
+  context.mock.method(console, "error", () => {});
+
+  const unavailable = await onRequest({ request: makeRequest(validInput), env: {} });
+  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.headers.get("Cache-Control"), "no-store");
+
+  const { database, env } = makeDatabase();
+  context.after(() => database.close());
+  database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+
+  const invalid = await onRequest({
+    request: makeRequest({ ...validInput, consent: false }),
+    env,
+  });
+  assert.equal(invalid.status, 400);
+  assert.equal(database.prepare("SELECT count(*) AS count FROM waitlist_signups").get().count, 0);
+});
+
+test("interest-list migration preserves registrations already stored", async (context) => {
+  const { database } = makeDatabase();
+  context.after(() => database.close());
+  database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
+  database.prepare(`
+    INSERT INTO waitlist_signups (
+      id, full_name, email, consent_text, consent_version, consented_at, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `).run("existing", "Noor Voorbeeld", "noor@example.test", "existing consent", "waitlist-v1", "2026-01-01", "2026-01-01", "2026-01-01");
+
+  database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+  const existing = database.prepare(`
+    SELECT full_name, email, options_experience, investment_amount, investment_goal
+    FROM waitlist_signups WHERE id = ?
+  `).get("existing");
+  assert.deepEqual({ ...existing }, {
+    full_name: "Noor Voorbeeld",
+    email: "noor@example.test",
+    options_experience: null,
+    investment_amount: null,
+    investment_goal: null,
+  });
+});
+
+test("waitlist endpoint stores registrations and upserts repeat email addresses", async (context) => {
+  const { database, env } = makeDatabase();
+  context.after(() => database.close());
+  database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+
+  const first = await onRequest({ request: makeRequest(validInput), env });
+  assert.equal(first.status, 201);
+  assert.equal((await first.json()).success, true);
+
+  const second = await onRequest({
+    request: makeRequest({ ...validInput, fullName: "Noor Bijgewerkt" }),
+    env,
+  });
+  assert.equal(second.status, 201);
+
+  const rows = database.prepare("SELECT * FROM waitlist_signups").all();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].full_name, "Noor Bijgewerkt");
+  assert.equal(rows[0].email, "noor@example.test");
+  assert.equal(rows[0].options_experience, validInput.optionsExperience);
+  assert.equal(rows[0].investment_amount, validInput.investmentAmount);
+  assert.equal(rows[0].investment_goal, validInput.investmentGoal);
+  assert.equal(rows[0].consent_text, waitlistConsentText);
+  assert.equal(rows[0].consent_version, "interesselijst-v2");
+  assert.ok(Number.isFinite(Date.parse(rows[0].consented_at)));
+});
+
+test("waitlist endpoint reports database write failures without claiming success", async (context) => {
+  context.mock.method(console, "error", () => {});
+  const env = {
+    AGREEMENTS_DB: {
+      prepare() {
+        return { bind: () => ({ run: async () => { throw new Error("storage unavailable"); } }) };
+      },
+    },
+  };
+
+  const response = await onRequest({ request: makeRequest(validInput), env });
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).success, undefined);
+});

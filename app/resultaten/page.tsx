@@ -1,97 +1,104 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { PageHeader, SiteFooter, SiteHeader } from "@/components/site-shell";
+import Link from "next/link";
+import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
 
 export const metadata: Metadata = {
-  robots: { index: false, follow: false },
+  title: "Resultaten | Premie Collector – Signaaldienst",
+  description: "Bekijk de rendementen, verliesperiodes, kosten en aannames die voor Premie Collector worden gepubliceerd.",
 };
+
+const metrics = [
+  {
+    title: "Gemiddeld jaarlijks rendement",
+    detail: "Wordt gepubliceerd na controle van de berekeningen.",
+  },
+  {
+    title: "Rendement per kalenderjaar",
+    detail: "Wordt gepubliceerd na controle van de berekeningen.",
+  },
+  {
+    title: "Beste jaar",
+    detail: "Wordt gepubliceerd na controle van de berekeningen.",
+  },
+  {
+    title: "Slechtste jaar",
+    detail: "Wordt gepubliceerd na controle van de berekeningen.",
+  },
+  {
+    title: "Maximale drawdown",
+    detail: "Wordt gepubliceerd na controle van de berekeningen.",
+  },
+  {
+    title: "Historische testperiode",
+    detail: "Periode en gebruikte gegevens worden toegelicht.",
+  },
+  {
+    title: "Transactiekosten",
+    detail: "Kosten en hun verwerking worden toegelicht.",
+  },
+  {
+    title: "Gebruikte aannames",
+    detail: "De relevante berekeningsaannames worden vermeld.",
+  },
+];
 
 export default function ResultatenPage() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <SiteHeader current="/resultaten" />
-      <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <PageHeader
-          eyebrow="Resultaten"
-          title="Premie Collector Plus in feiten en perspectief."
-          description="Historische resultaten kunnen inzicht geven in het gedrag van het systeem, maar vormen geen garantie voor toekomstige resultaten. De waarde van beleggingen kan fluctueren en u kunt een deel of uw volledige inleg verliezen."
-        />
-
-        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-          <div className="space-y-8">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Hoe het systeem werkt</h2>
-              <p className="mt-4 text-slate-300">
-                Het systeem werkt volgens vaste regels op indexniveau. Het is niet ontworpen om de markt voortdurend te voorspellen, maar om binnen vooraf vastgestelde uitgangspunten te handelen.
-              </p>
-              <p className="mt-4 text-slate-300">
-                Opties zijn complexe financiële instrumenten met specifieke risico&apos;s. De opzet is gericht op structuur, transparantie en risicobeheer in plaats van een garantie op een bepaald rendement.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Risicobeheer</h2>
-              <ul className="mt-4 space-y-3 text-slate-300">
-                <li>• Binnen de bandbreedte blijft de ontvangen optiepremie (na kosten) een relevante factor.</li>
-                <li>• Buiten de bandbreedte ontstaat risico en kan verlies optreden.</li>
-                <li>• Het systeem werkt met vaste onder- en bovengrenzen en veiligheidsmarges.</li>
-                <li>• Posities kunnen voortijdig worden gesloten om verdere risico&apos;s te beperken.</li>
-              </ul>
-            </div>
-
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Benodigd kapitaal</h2>
-              <p className="mt-4 text-slate-300">
-                Eén factor vereist €8.500 beschikbaar beleggingskapitaal. Het benodigde kapitaal staat los van de abonnementskosten. Meer factoren vragen meer beschikbaar beleggingskapitaal en leiden tot een grotere financiële blootstelling.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Historische resultaten</h2>
-              <p className="mt-4 text-slate-300">
-                Historische resultaten kunnen helpen om de werking van het systeem te begrijpen, maar geven geen garantie voor toekomstige resultaten. De uitkomst hangt af van marktomstandigheden, kosten, uitvoering en de gekozen blootstelling.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Data & uitgangspunten</h2>
-              <p className="mt-4 text-slate-300">
-                De strategie is getoetst met historische koersgegevens. Dat geeft inzicht in het gedrag van het systeem, maar verklaart niet automatisch toekomstige prestaties of het ontstaan van verliezen.
-              </p>
-            </div>
+    <div className="marketing-content min-h-screen bg-white text-[#172b48]">
+      <MarketingHeader current="results" />
+      <main>
+        <section className="bg-[#eaf1f3]">
+          <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:px-[5.2%] lg:py-20">
+            <p className="mb-4 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">Onderbouwing</p>
+            <h1 className="max-w-3xl font-serif text-[2.8rem] font-medium leading-[1.02] tracking-[-0.04em] text-[#102746] sm:text-6xl">
+              Resultaten
+            </h1>
+            <p className="mt-5 max-w-3xl text-[0.98rem] leading-7 text-[#344a64] sm:text-lg sm:leading-8">
+              Rendement krijgt pas betekenis als ook risico, verliesperiodes, kosten en aannames zichtbaar zijn. Daarom willen we de resultaten van Premie Collector zo volledig mogelijk laten zien.
+            </p>
           </div>
+        </section>
 
-          <div className="space-y-6">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Cumulatief rendement 2025</h2>
-              <div className="mt-8 overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/70 p-4">
-                <Image
-                  src="/premie-collector-plus-versus-aex-2025.png"
-                  alt="Cumulatief rendement van Premie Collector Plus en de AEX over 2025"
-                  width={1280}
-                  height={708}
-                  className="h-auto w-full rounded-2xl"
-                  priority
-                />
-              </div>
-              <p className="mt-4 text-slate-300">
-                De grafiek toont de cumulatieve ontwikkeling van Premie Collector Plus en de AEX over 2025. Historische resultaten bieden geen garantie voor toekomstige resultaten. De waarde van beleggingen kan fluctueren en verlies is mogelijk.
+        <section className="bg-white">
+          <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-[5.2%] lg:py-16">
+            <div className="rounded-lg border border-[#dce5e1] bg-[#f7f8f5] p-5 sm:p-7">
+              <p className="text-sm leading-6 text-[#52657a]">
+                Er worden op dit moment geen numerieke resultaten getoond. Premie Collector is getest over meer dan 20 jaar. De historische periode, rekenmethode en onderliggende gegevens worden toegelicht wanneer de cijfers zijn gecontroleerd.
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
-              <h2 className="text-2xl font-bold text-white">Disclaimer</h2>
-              <p className="mt-4 text-slate-300">
-                Dit document is uitsluitend informatief en vormt geen beleggingsadvies of persoonlijke aanbeveling. Beleggen in opties brengt substantiële risico&apos;s met zich mee. U kunt (een deel van) uw inleg verliezen en verliezen kunnen in uitzonderlijke situaties groter uitvallen.
-              </p>
-              <p className="mt-4 text-slate-300">
-                Resultaten uit het verleden bieden geen garantie voor de toekomst. Het genoemde rendement is indicatief en afhankelijk van marktcondities, kosten, uitvoering en de gekozen blootstelling.
-              </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {metrics.map((metric, index) => (
+                <article key={metric.title} className="rounded-lg border border-[#dce5e1] p-5">
+                  <p className="font-serif text-3xl leading-none text-[#5b9990]">0{index + 1}</p>
+                  <h2 className="mt-4 font-serif text-xl font-medium text-[#102746]">{metric.title}</h2>
+                  <p className="mt-2 text-sm leading-6 text-[#52657a]">{metric.detail}</p>
+                </article>
+              ))}
             </div>
+
+            <p className="mt-8 border-l-2 border-[#5b9990] py-1 pl-5 text-sm font-medium leading-6 text-[#203a57]">
+              Resultaten uit het verleden bieden geen garantie voor de toekomst. Beleggen in opties brengt wezenlijke risico&apos;s met zich mee.
+            </p>
           </div>
-        </div>
+        </section>
+
+        <section className="bg-[#edf4f2]">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-[5.2%] lg:py-16">
+            <div>
+              <h2 className="font-serif text-2xl font-medium text-[#102746]">Meer over de strategie?</h2>
+              <p className="mt-2 text-sm text-[#52657a]">Lees hoe Premie Collector – Signaaldienst is opgezet.</p>
+            </div>
+            <Link
+              href="/premie-collector-signaaldienst"
+              className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#5b9990] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4b877f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24475a]"
+            >
+              Bekijk Premie Collector
+            </Link>
+          </div>
+        </section>
       </main>
-      <SiteFooter />
+      <MarketingFooter />
     </div>
   );
 }

@@ -267,12 +267,17 @@ test("independent PDOK lookup matches postcode, number and addition and permits 
 });
 
 test("built HTML has exact robots directive and no discoverable links or sitemap entry", async () => {
-  const html = await readFile(path.join(root, "out", "klant", "overeenkomst.html"), "utf8");
+  const html = await readFile(path.join(root, "out", "klant", "overeenkomst", "premie-collector-plus-volgsysteem.html"), "utf8");
+  const redirects = await readFile(path.join(root, "out", "_redirects"), "utf8");
+  assert.match(redirects, /^\/klant\/overeenkomst \/klant\/overeenkomst\/premie-collector-plus-volgsysteem 308$/m);
+  assert.match(redirects, /^\/klant\/overeenkomst\/ \/klant\/overeenkomst\/premie-collector-plus-volgsysteem 308$/m);
+  assert.match(redirects, /^\/klant\/overeenkomst\/premiecollector-signaaldienst \/klant\/overeenkomst\/premie-collector-plus-volgsysteem 308$/m);
+  assert.match(redirects, /^\/klant\/overeenkomst\/premiecollector-signaaldienst\/ \/klant\/overeenkomst\/premie-collector-plus-volgsysteem 308$/m);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"\s*\/?>/);
   assert.match(html, /Bevestig uw Double Digit Strategies-abonnement/);
   assert.match(html, /name="salutation"/);
   assert.match(html, /<option value="neutraal" selected="">Neutrale aanhef<\/option>/);
-  assert.doesNotMatch(html, /Private investing|Plan een gesprek|hello@makemoremoney.nl|<nav\b|href="\/contact"/i);
+  assert.doesNotMatch(html, /Private investing|Aanmelden|hello@makemoremoney.nl|<nav\b|href="\/contact"/i);
   assert.match(html, /© Double Digit Strategies/);
   assert.doesNotMatch(html, /Het document opent in een nieuw tabblad/);
   assert.match(html, /U hoeft deze koppeling niet opnieuw uit te voeren/);
@@ -299,12 +304,21 @@ test("built HTML has exact robots directive and no discoverable links or sitemap
   for (const label of ["Voornaam", "Achternaam", "Factuuradres", "Huisnummer", "Woonplaats", "Land"]) {
     assert.ok(html.includes(label));
   }
-  for (const route of ["index", "contact", "abonnement", "dashboard", "resultaten", "tarieven", "werkwijze", "werk-in-voortgang"]) {
+  for (const route of [
+    "index",
+    "contact",
+    "aanmelden",
+    "faq",
+    "onze-aanpak",
+    "premie-collector-signaaldienst",
+    "privacyverklaring",
+    "resultaten",
+  ]) {
     const otherHtml = await readFile(path.join(root, "out", `${route}.html`), "utf8");
     assert.doesNotMatch(otherHtml, /href=["']\/klant\/overeenkomst/);
     if (route === "contact") {
       assert.match(otherHtml, /Double Digit Strategies/);
-      assert.match(otherHtml, /Plan een gesprek/);
+      assert.match(otherHtml, /Aanmelden/);
       assert.match(otherHtml, /hello@makemoremoney.nl/);
     }
   }
@@ -666,6 +680,7 @@ test("Cloudflare Function stores real D1 records and rejects invalid or unavaila
     assert.equal((await post(validInput)).status, 503, "Storage errors must not report success");
     const page = await fetch(`${origin}/klant/overeenkomst`);
     assert.equal(page.status, 200);
+    assert.equal(new URL(page.url).pathname, "/klant/overeenkomst/premie-collector-plus-volgsysteem");
     assert.match(await page.text(), /<meta name="robots" content="noindex, nofollow"\s*\/?>/);
   } catch (error) {
     throw new Error(`Integration test failed. Emulator output:\n${output}`, { cause: error });

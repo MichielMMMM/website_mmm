@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/overeenkomst", "/api/postcode"],
+  "include": ["/api/overeenkomst", "/api/postcode", "/api/interesselijst", "/api/wachtlijst"],
   "exclude": []
 }

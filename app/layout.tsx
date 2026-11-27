@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Double Digit Strategies | Systematische beleggingstrategieën",
-  description: "Double Digit Strategies presenteert systematische beleggingstrategieën voor particuliere beleggers.",
+  title: "Double Digit Strategies | Premie Collector – Signaaldienst",
+  description: "Systematische signalen voor opties op de AEX. U voert transacties zelf uit via uw eigen beleggingsrekening.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

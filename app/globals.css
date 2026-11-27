@@ -24,6 +24,22 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.marketing-content main > section:not(:first-child):not([aria-label="Kerngegevens"]) > div:first-child {
+  padding-block: 1rem;
+}
+
+@media (min-width: 640px) {
+  .marketing-content main > section:not(:first-child):not([aria-label="Kerngegevens"]) > div:first-child {
+    padding-block: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .marketing-content main > section:not(:first-child):not([aria-label="Kerngegevens"]) > div:first-child {
+    padding-block: 1.5rem;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

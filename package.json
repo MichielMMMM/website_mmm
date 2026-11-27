@@ -9,7 +9,9 @@
     "lint": "eslint",
     "dev:cloudflare": "wrangler pages dev out",
     "db:migrate:local": "wrangler d1 migrations apply AGREEMENTS_DB --local",
-    "test:agreement": "node --test tests/agreement.test.mjs"
+    "test:agreement": "node --test tests/agreement.test.mjs",
+    "test:waitlist": "node --test tests/waitlist.test.mjs",
+    "test:marketing": "node --test tests/marketing.test.mjs"
   },
   "dependencies": {
     "next": "16.3.0",
