@@ -54,38 +54,14 @@ test("marketing sections export compact responsive spacing without changing the 
 
 test("homepage is a concise overview and navigation follows the approved information architecture", async () => {
   const html = await page("index.html");
-  assert.match(html, /Double Digit Strategies \| Realistische dubbelcijferige rendementen/);
-  assert.match(html, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
-  for (const [label, href] of [
-    ["Premie Collector", "/premie-collector-signaaldienst"],
-    ["Onze aanpak", "/onze-aanpak"],
-    ["Hoe het werkt", "/hoe-het-werkt"],
-    ["Resultaten", "/resultaten"],
-    ["Over ons", "/over-ons"],
-    ["FAQ", "/faq"],
-    ["Aanmelden", "/aanmelden"],
-  ]) {
-    assert.ok(html.includes(`href="${href}"`), `Missing navigation target ${href}`);
-    assert.ok(html.includes(label), `Missing navigation label ${label}`);
-  }
-  assert.doesNotMatch(html, />Home<\/a>/);
-  assert.doesNotMatch(html, /Stijgende markt|Zijwaartse markt|Dalende markt|Wordt gepubliceerd na controle/);
-  assert.match(html, /Liever een realistische doelstelling overtreffen dan een spectaculaire belofte moeten waarmaken/);
-  assert.match(html, /Ontdek hoe Premie Collector werkt/);
-  assert.match(html, /Meer dan 20 jaar backtesting/);
-  const footer = html.slice(html.indexOf("<footer"));
-  for (const href of [
-    "/premie-collector-signaaldienst",
-    "/onze-aanpak",
-    "/hoe-het-werkt",
-    "/resultaten",
-    "/over-ons",
-    "/faq",
-    "/aanmelden",
-    "/privacyverklaring",
-  ]) {
-    assert.ok(footer.includes(`href="${href}"`), `Missing footer link ${href}`);
-  }
+  assert.match(html, /Website in ontwikkeling/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.doesNotMatch(html, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
+
+  const preview = await page("home-preview.html");
+  assert.match(preview, /Double Digit Strategies \| Realistische dubbelcijferige rendementen/);
+  assert.match(preview, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(preview, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
 });
 
 test("content depth is on its dedicated product, approach, how-it-works and results pages", async () => {
@@ -150,6 +126,8 @@ test("legacy marketing routes redirect to the current public pages", async () =>
     "/dashboard /resultaten 308",
     "/mockup-home / 308",
     "/werk-in-voortgang / 308",
+    "/_home /home-preview 308",
+    "/_home/ /home-preview 308",
   ]) {
     assert.ok(redirects.includes(rule), `Missing redirect: ${rule}`);
   }
