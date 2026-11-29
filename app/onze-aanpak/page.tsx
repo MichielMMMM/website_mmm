@@ -40,7 +40,7 @@ export default function OnzeAanpakPage() {
               Genoeg is soms beter dan maximaal.
             </h1>
             <p className="mt-5 max-w-3xl text-[0.98rem] leading-7 text-[#344a64] sm:text-lg sm:leading-8">
-              Bij Double Digit Strategies draait het niet om het hoogste rendement op papier. We streven naar realistische doelstellingen en een beheerste verhouding tussen rendement en risico.
+              Double Digit Strategies is niet één afzonderlijke handelsmethode, maar een filosofie voor het ontwikkelen van beleggingsstrategieën. Alle strategieën worden beoordeeld op hetzelfde fundament: realistische doelstellingen, duidelijke regels, een bewuste verhouding tussen rendement en risico en een transparante blik op wat er wel en niet kan worden verwacht.
             </p>
           </div>
         </section>
@@ -60,6 +60,9 @@ export default function OnzeAanpakPage() {
                 </p>
                 <p>
                   Een dubbelcijferig rendement is al een aantrekkelijke doelstelling. We communiceren liever realistische verwachtingen dan spectaculaire percentages die eerst nog moeten worden waargemaakt.
+                </p>
+                <p>
+                  We onderscheiden ons van concurrenten die schermen met hoge rendementen van 20% of meer. In de praktijk worden zulke resultaten niet structureel waargemaakt en worden de bijbehorende risico&apos;s vaak onderbelicht.
                 </p>
                 <blockquote className="border-l-2 border-[#5b9990] py-1 pl-5 font-serif text-xl font-medium leading-snug text-[#203a57]">
                   Liever een realistische doelstelling overtreffen dan een spectaculaire belofte moeten waarmaken.
@@ -112,18 +115,21 @@ export default function OnzeAanpakPage() {
           <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-[5.2%] lg:py-20">
             <div>
               <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
-                Systematische aanpak
+                Één filosofie, meerdere strategieën
               </p>
               <h2 className="font-serif text-3xl font-medium leading-tight text-[#102746]">
-                Regels boven voorspellingen
+                De principes achter Double Digit Strategies
               </h2>
             </div>
             <div className="space-y-4 text-sm leading-7 text-[#52657a]">
               <p>
-                Strategieontwikkeling begint met vooraf vastgelegde regels. Die regels worden met historische gegevens getest en vormen de basis voor consistente uitvoering.
+                Onze strategieën zijn gebaseerd op dezelfde principes. We werken met vooraf vastgelegde regels, testen ideeën tegen verschillende historische marktperioden en kiezen bewust voor een beheersbare verhouding tussen rendement en risico.
               </p>
               <p>
-                Historische tests zijn geen voorspelling van toekomstige resultaten. De gebruikte periode, aannames, kosten en risicomaatstaven horen bij de beoordeling van de uitkomsten.
+                Premie Collector is de eerste toepassing van deze filosofie. De strategie is ontwikkeld op basis van meer dan 25 jaar backtesting, zodat het analyse- en denkwerk vóór u is gedaan. U hoeft geen beleggingskenner te zijn om de wekelijkse signalen te volgen.
+              </p>
+              <p>
+                De naam Double Digit Strategies weerspiegelt onze ambitie om strategisch te streven naar dubbelcijferige rendementen. Het is geen uniforme belofte voor iedere marktperiode of garantie voor een individuele uitkomst.
               </p>
               <Link
                 href="/resultaten"

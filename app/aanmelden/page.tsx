@@ -19,7 +19,7 @@ export default function AanmeldenPage() {
               Interesse in Premie Collector – Signaaldienst?
             </h1>
             <p className="mt-5 max-w-2xl text-[0.98rem] leading-7 text-[#344a64] sm:text-lg sm:leading-8">
-              Meld u aan voor de interesselijst en ontvang als eerste bericht zodra de Signaaldienst beschikbaar is.
+              Voor de startfase laten we bewust slechts een beperkt aantal deelnemers toe. Meld u aan voor de interesselijst en ontvang bericht zodra inschrijving mogelijk wordt.
             </p>
           </div>
         </section>

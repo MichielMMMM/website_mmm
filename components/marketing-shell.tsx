@@ -47,7 +47,7 @@ function NavigationLinks({ current, mobile = false }: { current: MarketingPage; 
   return (
     <nav
       aria-label={mobile ? "Mobiele navigatie" : "Hoofdnavigatie"}
-      className={mobile ? "grid gap-1" : "hidden items-center gap-5 xl:flex"}
+      className={mobile ? "grid gap-1" : "hidden items-center gap-4 lg:flex xl:gap-5"}
     >
       {navItems.map((item) => {
         const active = item.page === current;
@@ -100,7 +100,7 @@ export function MarketingHeader({ current }: { current: MarketingPage }) {
           >
             Aanmelden
           </Link>
-          <details className="relative xl:hidden">
+          <details className="relative lg:hidden">
             <summary
               aria-label="Menu openen"
               className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-md border border-[#d6e0dd] text-[#203a57] marker:content-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24475a] sm:h-10 sm:w-10"

@@ -102,19 +102,19 @@ test("content depth is on its dedicated product, approach, how-it-works and resu
   assert.match(product, /De abonnementsprijs wordt binnenkort bekendgemaakt/);
   assert.doesNotMatch(product, /Duidelijke orderinformatie|Positie volgen/);
   assert.match(approach, /Het doel is niet om iedere marktomstandigheid winstgevend af te sluiten, maar om voor het langetermijnrendement niet afhankelijk te willen zijn van uitsluitend stijgende beurskoersen/);
-  assert.match(approach, /Regels boven voorspellingen/);
+  assert.match(approach, /De principes achter Double Digit Strategies/);
   assert.match(approach, /vooraf vastgelegde regels/i);
-  for (const heading of ["Beleggingsrekening", "Signaal ontvangen", "Duidelijke orderinformatie", "Zelf uitvoeren", "Positie volgen", "Sluiten"]) {
-    assert.ok(howItWorks.includes(heading), `Missing step: ${heading}`);
-  }
-  assert.match(howItWorks, /Illustratief voorbeeld/);
+  assert.match(howItWorks, /Een keer in de week ontvangt u een e-mail/);
+  assert.match(howItWorks, /1 keer per week een positie/);
+  assert.match(howItWorks, /SMS en e-mail bij de start van een positie/);
+  assert.doesNotMatch(howItWorks, /Illustratief voorbeeld|Praktisch voorbereid|Geen vaste tijdsduur/);
   assert.match(results, /Er worden op dit moment geen numerieke resultaten getoond/);
   assert.match(results, /Maximale drawdown/);
   assert.match(results, /Transactiekosten/);
   assert.match(about, /Over Double Digit Strategies/);
   assert.doesNotMatch(about, /Over DDS/);
   assert.match(faq, /Wat betekent margin\?/);
-  assertTwoColumnSection(product, "Wat is Premie Collector?", "Een doelstelling, geen garantie");
+  assertTwoColumnSection(product, "Wat is Premie Collector?", "Wat maakt onze aanpak anders?");
   assertTwoColumnSection(approach, "Een dubbelcijferige doelstelling is al ambitieus", "Rendement staat nooit los van risico");
   assert.doesNotMatch(results, /premie-collector-plus-versus-aex-2025/);
   for (const html of [product, approach, howItWorks, results, about, faq]) {

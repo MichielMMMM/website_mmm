@@ -14,6 +14,14 @@ const productFacts = [
   { value: "10% tot 14%", label: "Doelstelling gemiddeld per jaar" },
 ];
 
+const advantages = [
+  { title: "Realistisch rendement", description: "Een aantrekkelijke doelstelling met bewust beperkt risico. Niet afhankelijk van één richting van de markt." },
+  { title: "Maximaal flexibel", description: "Geen in- of uitstapkosten. U bepaalt zelf wanneer u stopgezet; er zijn geen extra stopkosten." },
+  { title: "Eenvoudig te volgen", description: "We doen het analyse- en denkwerk. U ontvangt een duidelijke positie en voert deze zelf uit." },
+  { title: "Wekelijkse cashflow", description: "Een vaste wekelijkse routine die mogelijk past bij passief inkomen of een aanvullend pensioen." },
+  { title: "Vermogensbelasting", description: "Deel van het belegde vermogen kan binnen box 3 worden belast. Het genoemde fictieve rendement van 1,44% is geen garantie en kan wijzigen." },
+];
+
 export default function PremieCollectorSignaaldienstPage() {
   return (
     <div className="marketing-content min-h-screen bg-white text-[#172b48]">
@@ -82,39 +90,39 @@ export default function PremieCollectorSignaaldienstPage() {
               </h2>
               <div className="mt-4 space-y-4 text-sm leading-7 text-[#52657a]">
                 <p>
-                  Premie Collector – Signaaldienst is een systematische optiestrategie op de AEX. De strategie werkt met optieposities en streeft naar inkomsten uit ontvangen premie. Marktbewegingen kunnen ertoe leiden dat een positie met verlies wordt gesloten.
+                  Premie Collector – Signaaldienst is een systematische optiestrategie op de AEX. De strategie is ontwikkeld met het doel een haalbaar, herhaalbaar resultaat te bereiken op een gestructureerde manier.
                 </p>
                 <p>
-                  De Signaaldienst laat u weten wanneer volgens de strategie actie nodig is. De dienst voert geen transacties uit en beheert uw beleggingsrekening niet.
-                </p>
-              </div>
-              <Link
-                href="/hoe-het-werkt"
-                className="mt-5 inline-flex text-sm font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4 hover:text-[#4b877f]"
-              >
-                Bekijk hoe het werkt <span aria-hidden="true" className="ml-1">→</span>
-              </Link>
-            </article>
-            <article className="border-t border-[#dce5e1] pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-              <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
-                Rendementsdoelstelling
-              </p>
-              <h2 className="font-serif text-3xl font-medium leading-tight text-[#102746]">
-                Een doelstelling, geen garantie
-              </h2>
-              <div className="mt-4 space-y-4 text-sm leading-7 text-[#52657a]">
-                <p>
-                  Voor Premie Collector is de doelstelling een gemiddeld rendement van 10% tot 14% per jaar. Het werkelijke resultaat kan hiervan afwijken en ook negatief zijn.
-                </p>
-                <p>
-                  Beleggen in opties brengt wezenlijke risico&apos;s met zich mee. De doelstelling is geen toezegging of garantie en resultaten uit het verleden bieden geen garantie voor de toekomst.
+                  Het gaat niet om het najagen van een maximaal resultaat, maar om een haalbare balans tussen rendement en beperkt risico. De Signaaldienst laat u weten wanneer volgens de strategie actie nodig is; u beoordeelt en voert iedere transactie zelf uit.
                 </p>
               </div>
               <Link
                 href="/onze-aanpak"
                 className="mt-5 inline-flex text-sm font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4 hover:text-[#4b877f]"
               >
-                Lees over onze aanpak <span aria-hidden="true" className="ml-1">→</span>
+                Meer over onze aanpak <span aria-hidden="true" className="ml-1">→</span>
+              </Link>
+            </article>
+            <article className="border-t border-[#dce5e1] pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+              <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
+                Onze aanpak
+              </p>
+              <h2 className="font-serif text-3xl font-medium leading-tight text-[#102746]">
+                Wat maakt onze aanpak anders?
+              </h2>
+              <div className="mt-4 space-y-4 text-sm leading-7 text-[#52657a]">
+                <p>
+                  We onderscheiden ons van strategieën die met hoge rendementen van 20% of meer schermen. In de praktijk worden zulke resultaten niet structureel waargemaakt en blijven de daarmee verbonden risico&apos;s vaak onderbelicht.
+                </p>
+                <p>
+                  Alle strategieën zijn gebaseerd op meer dan 25 jaar backtesting. U hoeft zelf geen beleggingskenner te zijn; wij hebben het denkwerk van strategie en uitvoering grotendeels voor u gedaan.
+                </p>
+              </div>
+              <Link
+                href="/onze-aanpak"
+                className="mt-5 inline-flex text-sm font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4 hover:text-[#4b877f]"
+              >
+                Ontdek hoe we keuzes maken <span aria-hidden="true" className="ml-1">→</span>
               </Link>
             </article>
           </div>
@@ -123,35 +131,60 @@ export default function PremieCollectorSignaaldienstPage() {
         <section className="bg-white">
           <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-[5.2%] lg:py-20">
             <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
-              In de praktijk
+              Wat maakt het interessant?
+            </p>
+            <h2 className="max-w-3xl font-serif text-3xl font-medium leading-tight text-[#102746]">
+              Beleggen met duidelijkheid, controle en realistische ambities
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#52657a]">
+              Premie Collector brengt een gestructureerd optieproces samen met de regie op uw eigen beleggingsrekening. U weet wat er wordt voorgesteld, waarom de positie interessant is en kunt iedere transactie zelf beoordelen.
+            </p>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+              {advantages.map((advantage) => (
+                <article key={advantage.title} className="rounded-lg border border-[#dce5e1] p-5">
+                  <h3 className="font-serif text-xl font-medium text-[#172b48]">{advantage.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#5a6b80]">{advantage.description}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-xs leading-5 text-[#52657a]">
+              Rendementen en belastingregels zijn niet gegarandeerd en kunnen wijzigen. Opties brengen wezenlijke risico&apos;s met zich mee.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-white">
+          <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-[5.2%] lg:py-20">
+            <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
+              Hoe het werkt
             </p>
             <h2 className="font-serif text-3xl font-medium leading-tight text-[#102746]">
-              Zelf de regie over uw rekening
+              Een wekelijkse positie, volledig onder eigen controle
             </h2>
             <div className="mt-7 grid gap-4 md:grid-cols-3">
               <article className="rounded-lg border border-[#dce5e1] p-5">
-                <h3 className="font-serif text-xl font-medium text-[#172b48]">Signalen per e-mail en SMS</h3>
+                <h3 className="font-serif text-xl font-medium text-[#172b48]">Eén keer per week</h3>
                 <p className="mt-2 text-sm leading-6 text-[#5a6b80]">
-                  U ontvangt een bericht wanneer volgens de strategie een positie wordt geopend, aangepast of gesloten.
+                  U ontvangt per e-mail een concrete optiepositie op de AEX. Indien een positie wordt aangepast of gesloten, ontvangt u ook daarna een duidelijke actie.
                 </p>
               </article>
               <article className="rounded-lg border border-[#dce5e1] p-5">
                 <h3 className="font-serif text-xl font-medium text-[#172b48]">U voert zelf uit</h3>
                 <p className="mt-2 text-sm leading-6 text-[#5a6b80]">
-                  U beoordeelt het signaal en handelt zelf via uw eigen broker. Double Digit Strategies voert geen orders voor u uit.
+                  U neemt de aangegeven positie over op uw eigen bank- of brokerrekening. Bij een ondersteunende broker kan de order zelfs al klaarliggen om te bevestigen.
                 </p>
               </article>
               <article className="rounded-lg border border-[#dce5e1] p-5">
-                <h3 className="font-serif text-xl font-medium text-[#172b48]">Indicatieve margin</h3>
+                <h3 className="font-serif text-xl font-medium text-[#172b48]">Duidelijk en begeleid</h3>
                 <p className="mt-2 text-sm leading-6 text-[#5a6b80]">
-                  Voor één set posities is indicatief circa € 9.000 aan margin nodig. De broker bepaalt de uiteindelijke margin.
+                  Heldere handleidingen, e-mail- en SMS-meldingen en persoonlijke klantondersteuning helpen u bij het volgen van de strategie.
                 </p>
               </article>
             </div>
             <p className="mt-5 text-sm leading-6 text-[#52657a]">
-              U heeft een brokerrekening nodig waarmee u opties op de AEX kunt verhandelen. Bekijk de praktische stappen op{" "}
+              U heeft een brokerrekening nodig waarmee u opties op de AEX kunt verhandelen.{" "}
               <Link href="/hoe-het-werkt" className="font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4">
-                Hoe het werkt
+                Bekijk alle praktische stappen
               </Link>.
             </p>
           </div>
@@ -161,14 +194,21 @@ export default function PremieCollectorSignaaldienstPage() {
           <div className="mx-auto grid max-w-[1440px] gap-5 px-5 py-12 sm:px-8 md:grid-cols-2 lg:px-[5.2%] lg:py-16">
             <article className="rounded-lg border border-[#dce5e1] bg-white p-6 sm:p-8">
               <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
-                Voor wie?
+                Voor wie is het interessant?
               </p>
               <h2 className="font-serif text-2xl font-medium text-[#102746]">
-                Voor wie is de Signaaldienst bedoeld?
+                Voor wie past Premie Collector?
               </h2>
               <p className="mt-4 text-sm leading-7 text-[#52657a]">
-                Voor mensen die zelf beslissingen willen blijven nemen, opties op de AEX kunnen verhandelen en de risico&apos;s van optieposities begrijpen en kunnen dragen.
+                Voor deelnemers die zelfstandig willen beleggen, opties willen gebruiken als onderdeel van hun vermogen en de risico&apos;s begrijpen en kunnen dragen.
               </p>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-[#52657a]">
+                <li>Realistisch rendement met bewuste risicobeheersing</li>
+                <li>Flexibel stoppen zonder in- of uitstapkosten</li>
+                <li>Eenvoudig te volgen met duidelijke begeleiding</li>
+                <li>Wekelijkse cashflow als basis voor passief inkomen of pensioen</li>
+                <li>Vermogensbelasting volgens het geldende fiscale regime</li>
+              </ul>
             </article>
             <article className="rounded-lg border border-[#dce5e1] bg-white p-6 sm:p-8">
               <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#5b9990]">
@@ -191,7 +231,7 @@ export default function PremieCollectorSignaaldienstPage() {
                 Interesse in Premie Collector – Signaaldienst?
               </h2>
               <p className="mt-2 text-sm text-[#52657a]">
-                Meld u aan voor de interesselijst en ontvang bericht zodra de dienst beschikbaar is.
+                Voor de startfase laten we bewust slechts een beperkt aantal deelnemers toe. Meld u aan voor de interesselijst om als eerste te horen wanneer plaats vrijkomt.
               </p>
             </div>
             <Link

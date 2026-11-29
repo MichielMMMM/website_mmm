@@ -165,7 +165,7 @@ export default function HomePage() {
                 Interesse in Premie Collector?
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-[#52657a]">
-                Meld u aan voor de interesselijst en ontvang als eerste bericht zodra Premie Collector – Signaaldienst beschikbaar is.
+                Voor de startfase laten we bewust slechts een beperkt aantal deelnemers toe. Meld u aan voor de interesselijst en ontvang als eerste bericht wanneer inschrijving mogelijk wordt.
               </p>
             </div>
             <Link
