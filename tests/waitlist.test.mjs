@@ -22,6 +22,8 @@ const { validateWaitlistInput, waitlistConsentText } = await import(waitlistUrl)
 const handlerSource = await readFile(path.join(root, "functions", "api", "interesselijst.ts"), "utf8");
 const { onRequest } = await compileModule(handlerSource, [
   ['"../../lib/waitlist"', JSON.stringify(waitlistUrl)],
+  ['"nodemailer"', JSON.stringify(`data:text/javascript;base64,${Buffer.from("export default { createTransport() { throw new Error('SMTP stub used'); } };").toString("base64")}`)],
+  ['"node:net"', JSON.stringify(`data:text/javascript;base64,${Buffer.from("export default { createConnection() { throw new Error('net stub used'); } };").toString("base64")}`)],
 ]);
 
 const origin = "https://example.test";

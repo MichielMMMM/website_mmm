@@ -1,9 +1,97 @@
 import type { D1Database } from "@cloudflare/workers-types";
+import nodemailer from "nodemailer";
+import net from "node:net";
+import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { validateWaitlistInput, waitlistConsentText, waitlistConsentVersion } from "../../lib/waitlist";
 
 type Environment = {
   AGREEMENTS_DB?: D1Database;
+  SMTP_INFO_PASSWORD?: string;
 };
+
+const notificationSender = "info@makemoremoney.nl";
+const notificationRecipient = "michiel2@mijs.nl";
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+async function sendWaitlistEmails(env: Environment, email: string, fullName: string) {
+  if (!env.SMTP_INFO_PASSWORD) return "not_configured";
+  const transport = nodemailer.createTransport({
+    host: "smtp.hostnet.nl",
+    port: 587,
+    secure: false,
+    requireTLS: true,
+    auth: { user: notificationSender, pass: env.SMTP_INFO_PASSWORD },
+    tls: { servername: "smtp.hostnet.nl", minVersion: "TLSv1.2", rejectUnauthorized: true },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+    logger: false,
+    debug: false,
+    disableFileAccess: true,
+    disableUrlAccess: true,
+    getSocket(_options: SMTPTransport.Options, callback: (error: Error | null, options?: { connection: net.Socket }) => void) {
+      const socket = net.createConnection({ host: "smtp.hostnet.nl", port: 587 });
+      const fail = (error: Error) => {
+        socket.removeListener("connect", connected);
+        socket.destroy();
+        callback(error);
+      };
+      const timedOut = () => fail(new Error("SMTP connection timeout"));
+      const connected = () => {
+        socket.removeListener("error", fail);
+        socket.removeListener("timeout", timedOut);
+        socket.setTimeout(0);
+        callback(null, { connection: socket });
+      };
+      socket.once("error", fail);
+      socket.once("timeout", timedOut);
+      socket.once("connect", connected);
+      socket.setTimeout(10000);
+    },
+  });
+
+  const customerText = [
+    `Geachte ${fullName},`,
+    "Bedankt voor uw aanmelding voor Premie Collector – Signaaldienst.",
+    "Uw aanmelding is ontvangen. We laten u per e-mail weten zodra de inschrijving beschikbaar is.",
+    "Met vriendelijke groet,",
+    "Double Digit Strategies",
+  ].join("\n\n");
+  const ownerText = [
+    "Nieuwe aanmelding Premie Collector – Signaaldienst",
+    `Naam: ${fullName}`,
+    `E-mailadres: ${email}`,
+  ].join("\n");
+
+  try {
+    await transport.sendMail({
+      to: email,
+      from: { name: "Double Digit Strategies", address: notificationSender },
+      subject: "Bevestiging aanmelding Premie Collector – Signaaldienst",
+      text: customerText,
+      html: customerText.split("\n\n").map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("\n"),
+    });
+    await transport.sendMail({
+      to: notificationRecipient,
+      from: { name: "Double Digit Strategies", address: notificationSender },
+      subject: "Nieuwe aanmelding Premie Collector – Signaaldienst",
+      text: ownerText,
+      html: ownerText.split("\n").map((line) => `<p>${escapeHtml(line)}</p>`).join("\n"),
+    });
+    return "queued";
+  } catch {
+    console.error("waitlist_email_failed");
+    return "failed";
+  }
+}
 
 function json(body: object, status = 200) {
   return Response.json(body, {
@@ -111,8 +199,13 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
     return json({ message: "Uw aanmelding kon niet worden opgeslagen. Probeer het later opnieuw." }, 503);
   }
 
+  const notificationStatus = await sendWaitlistEmails(env, validation.data.email, validation.data.fullName);
+  const notificationWarning = notificationStatus === "queued"
+    ? undefined
+    : "Uw aanmelding is opgeslagen, maar de bevestigingsmail kon niet worden verzonden.";
   return json({
     success: true,
     message: "Bedankt, u staat op de interesselijst. We sturen u bericht zodra de Signaaldienst beschikbaar is.",
+    notificationWarning,
   }, 201);
 }
