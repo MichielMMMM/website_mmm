@@ -206,6 +206,7 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
   return json({
     success: true,
     message: "Bedankt, u staat op de interesselijst. We sturen u bericht zodra de Signaaldienst beschikbaar is.",
+    notificationStatus,
     notificationWarning,
   }, 201);
 }
