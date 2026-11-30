@@ -14,7 +14,8 @@ type MarketingPage =
   | "privacy";
 
 const navItems: { href: string; label: string; page: MarketingPage }[] = [
-  { href: "/premie-collector-signaaldienst", label: "Premie Collector", page: "product" },
+  { href: "/premie-collector-signaaldienst", label: "Premie Collector 1", page: "product" },
+  { href: "/home-preview", label: "Premie Collector 2", page: "home" },
   { href: "/onze-aanpak", label: "Onze aanpak", page: "approach" },
   { href: "/hoe-het-werkt", label: "Hoe het werkt", page: "how-it-works" },
   { href: "/resultaten", label: "Resultaten", page: "results" },
@@ -22,20 +23,23 @@ const navItems: { href: string; label: string; page: MarketingPage }[] = [
   { href: "/faq", label: "FAQ", page: "faq" },
 ];
 
-function BrandLockup() {
+function BrandLockup({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span aria-hidden="true" className="relative block h-12 w-12 shrink-0 overflow-hidden">
+      <span
+        aria-hidden="true"
+        className={`relative block shrink-0 overflow-hidden ${compact ? "h-10 w-10" : "h-12 w-12"}`}
+      >
         <Image
           src="/logo/logo1.0.png"
           alt=""
           width={1536}
           height={1024}
           priority
-          className="absolute -left-[2.56rem] -top-1 h-[5.25rem] w-[7.875rem] max-w-none"
+          className={`absolute -top-1 max-w-none ${compact ? "-left-[2.13rem] h-[4.375rem] w-[6.5625rem]" : "-left-[2.56rem] h-[5.25rem] w-[7.875rem]"}`}
         />
       </span>
-      <span className="flex flex-col text-[0.86rem] font-bold leading-[1.05] tracking-[0.015em] text-[#122746]">
+      <span className={`flex flex-col font-bold leading-[1.05] tracking-[0.015em] text-[#122746] ${compact ? "text-[0.76rem]" : "text-[0.86rem]"}`}>
         <span>DOUBLE DIGIT</span>
         <span className="mt-0.5 tracking-[0.11em] text-[#5b9990]">STRATEGIES</span>
       </span>
@@ -43,11 +47,19 @@ function BrandLockup() {
   );
 }
 
-function NavigationLinks({ current, mobile = false }: { current: MarketingPage; mobile?: boolean }) {
+function NavigationLinks({
+  current,
+  mobile = false,
+  signupLabel = "Aanmelden",
+}: {
+  current: MarketingPage;
+  mobile?: boolean;
+  signupLabel?: string;
+}) {
   return (
     <nav
       aria-label={mobile ? "Mobiele navigatie" : "Hoofdnavigatie"}
-      className={mobile ? "grid gap-1" : "hidden items-center gap-4 lg:flex xl:gap-5"}
+      className={mobile ? "grid gap-1" : "hidden items-center gap-2 lg:flex xl:gap-5"}
     >
       {navItems.map((item) => {
         const active = item.page === current;
@@ -56,7 +68,7 @@ function NavigationLinks({ current, mobile = false }: { current: MarketingPage; 
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`${mobile ? "rounded-md px-3 py-2.5" : ""} text-sm font-medium transition hover:text-[#5b9990] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24475a] ${
+            className={`${mobile ? "rounded-md px-3 py-2.5 text-sm" : "whitespace-nowrap text-xs xl:text-sm"} font-medium transition hover:text-[#5b9990] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24475a] ${
               active ? "text-[#5b9990]" : "text-[#283c58]"
             }`}
           >
@@ -72,33 +84,51 @@ function NavigationLinks({ current, mobile = false }: { current: MarketingPage; 
             current === "signup" ? "text-[#5b9990]" : "text-[#283c58]"
           }`}
         >
-          Aanmelden
+          {signupLabel}
         </Link>
       )}
     </nav>
   );
 }
 
-export function MarketingHeader({ current }: { current: MarketingPage }) {
+export function MarketingHeader({
+  current,
+  homeHref = "/",
+  signupLabel = "Aanmelden",
+  signupVariant = "solid",
+  tagline = "Systematische beleggingssignalen",
+  compact = false,
+}: {
+  current: MarketingPage;
+  homeHref?: string;
+  signupLabel?: string;
+  signupVariant?: "solid" | "outline";
+  tagline?: string;
+  compact?: boolean;
+}) {
   return (
     <header className="border-b border-[#e6e9e7] bg-white">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-1 px-3 py-3 sm:gap-5 sm:px-8 lg:px-[5.2%]">
-        <Link href="/" aria-label="Double Digit Strategies – home" className="shrink-0">
+      <div className={`mx-auto flex max-w-[1440px] items-center justify-between gap-1 px-3 sm:gap-5 sm:px-8 lg:px-[5.2%] ${compact ? "py-1.5" : "py-3"}`}>
+        <Link href={homeHref} aria-label="Double Digit Strategies – home" className="shrink-0">
           <span className="flex flex-col items-start">
-            <BrandLockup />
-            <span className="ml-[3.1rem] mt-0.5 hidden text-[0.62rem] tracking-[0.015em] text-[#718095] sm:block">
-              Systematische beleggingssignalen
+            <BrandLockup compact={compact} />
+            <span className={`mt-0.5 hidden tracking-[0.015em] text-[#718095] sm:block ${compact ? "ml-[2.6rem] text-[0.56rem]" : "ml-[3.1rem] text-[0.62rem]"}`}>
+              {tagline}
             </span>
           </span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-3">
-          <NavigationLinks current={current} />
+          <NavigationLinks current={current} signupLabel={signupLabel} />
           <Link
             href="/aanmelden"
             aria-current={current === "signup" ? "page" : undefined}
-            className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#5b9990] px-2.5 py-2 text-[0.68rem] font-semibold text-white transition hover:bg-[#4b877f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24475a] sm:px-5 sm:py-2.5 sm:text-xs"
+            className={`inline-flex shrink-0 items-center justify-center rounded-md px-2.5 py-2 text-[0.68rem] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24475a] sm:px-5 sm:py-2.5 sm:text-xs ${
+              signupVariant === "outline"
+                ? "border border-[#28604d] bg-transparent !text-[#28604d] hover:bg-[#edf2ed]"
+                : "bg-[#5b9990] !text-white hover:bg-[#4b877f]"
+            }`}
           >
-            Aanmelden
+            {signupLabel}
           </Link>
           <details className="relative lg:hidden">
             <summary
@@ -110,7 +140,7 @@ export function MarketingHeader({ current }: { current: MarketingPage }) {
               </svg>
             </summary>
             <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-lg border border-[#dce5e1] bg-white p-2 shadow-lg">
-              <NavigationLinks current={current} mobile />
+              <NavigationLinks current={current} mobile signupLabel={signupLabel} />
             </div>
           </details>
         </div>
@@ -119,18 +149,33 @@ export function MarketingHeader({ current }: { current: MarketingPage }) {
   );
 }
 
-export function MarketingFooter() {
+export function MarketingFooter({
+  disclaimer,
+  compact = false,
+}: {
+  disclaimer?: string;
+  compact?: boolean;
+}) {
   return (
     <footer className="border-t border-[#e5e9e7] bg-white">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-[5.2%]">
+      <div
+        className={`mx-auto flex flex-col gap-5 md:flex-row md:items-center md:justify-between ${
+          compact
+            ? "max-w-[1280px] px-4 py-4 sm:px-8 lg:px-16"
+            : "max-w-[1440px] px-5 py-5 sm:px-8 lg:px-[5.2%]"
+        }`}
+      >
         <div className="flex items-center gap-4">
-          <BrandLockup />
-          <p className="hidden max-w-sm border-l border-[#d5dfdc] pl-5 text-[0.68rem] leading-5 text-[#718095] lg:block">
-            Premie Collector – Signaaldienst: signalen voor opties op de AEX, zelf uit te voeren op uw eigen rekening.
-          </p>
+          <BrandLockup compact={compact} />
+          {!compact && (
+            <p className="hidden max-w-sm border-l border-[#d5dfdc] pl-5 text-[0.68rem] leading-5 text-[#718095] lg:block">
+              Premie Collector – Signaaldienst: signalen voor opties op de AEX, zelf uit te voeren op uw eigen rekening.
+            </p>
+          )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#6b7b90]">
-          <Link href="/premie-collector-signaaldienst" className="transition hover:text-[#172b48]">Premie Collector</Link>
+        <div className={`flex flex-wrap items-center gap-y-2 text-[#6b7b90] ${compact ? "gap-x-4 text-[0.6rem]" : "gap-x-5 text-xs"}`}>
+          <Link href="/premie-collector-signaaldienst" className="transition hover:text-[#172b48]">Premie Collector 1</Link>
+          <Link href="/home-preview" className="transition hover:text-[#172b48]">Premie Collector 2</Link>
           <Link href="/onze-aanpak" className="transition hover:text-[#172b48]">Onze aanpak</Link>
           <Link href="/hoe-het-werkt" className="transition hover:text-[#172b48]">Hoe het werkt</Link>
           <Link href="/resultaten" className="transition hover:text-[#172b48]">Resultaten</Link>
@@ -143,6 +188,11 @@ export function MarketingFooter() {
           <span className="text-[0.68rem] text-[#8894a3]">© 2026 Double Digit Strategies</span>
         </div>
       </div>
+      {disclaimer && (
+        <p className={`mx-auto max-w-[1280px] px-5 pb-3 text-center leading-5 text-[#718095] sm:px-8 lg:px-[5.2%] ${compact ? "text-[0.6rem]" : "text-[0.68rem]"}`}>
+          {disclaimer}
+        </p>
+      )}
     </footer>
   );
 }

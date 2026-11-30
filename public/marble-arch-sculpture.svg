@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <linearGradient id="stone-base" x1="185" y1="110" x2="690" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F1E7"/>
+      <stop offset=".48" stop-color="#E9D9C6"/>
+      <stop offset="1" stop-color="#D6C1A9"/>
+    </linearGradient>
+    <linearGradient id="stone-side" x1="650" y1="170" x2="770" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCC8B2"/>
+      <stop offset="1" stop-color="#C9B298"/>
+    </linearGradient>
+    <linearGradient id="stone-top" x1="330" y1="75" x2="700" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF5EC"/>
+      <stop offset="1" stop-color="#E5D2BB"/>
+    </linearGradient>
+    <pattern id="marble" width="420" height="360" patternUnits="userSpaceOnUse">
+      <rect width="420" height="360" fill="url(#stone-base)"/>
+      <path d="M-32 84C52 113 69 37 143 64s89 94 166 57 84-68 153-34" stroke="#BDA58B" stroke-opacity=".32" stroke-width="2"/>
+      <path d="M-25 207c57-51 93 28 150-3s87-95 142-48 83 63 178 23" stroke="#FFF9F1" stroke-opacity=".68" stroke-width="3"/>
+      <path d="M-18 296c78-35 106 21 164-12 45-25 56-83 111-64 49 17 74 66 172 34" stroke="#B69C81" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M91-18c-9 58 26 79 9 123s-40 45-32 93 45 67 21 111" stroke="#FFF9F1" stroke-opacity=".44" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="gold" cx="30%" cy="24%" r="76%">
+      <stop stop-color="#FFF1C8"/>
+      <stop offset=".28" stop-color="#E9D09D"/>
+      <stop offset=".66" stop-color="#C29A5C"/>
+      <stop offset="1" stop-color="#8E6938"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="85" y="390" width="770" height="150" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+    <filter id="ball-shadow" x="590" y="405" width="180" height="105" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="474" cy="483" rx="340" ry="28" fill="#806D58" fill-opacity=".16" filter="url(#soft-shadow)"/>
+  <path d="M663 216 747 183v307h-84V216Z" fill="url(#stone-side)"/>
+  <path d="m235 216 83-74v-53l344 40 85 54-84 33-428 0Z" fill="url(#stone-top)"/>
+  <path d="M235 490V230c0-94 76-170 170-170h88c94 0 170 76 170 170v260H533V232c0-23-18-41-41-41h-86c-23 0-41 18-41 41v258H235Z" fill="url(#marble)" fill-rule="evenodd"/>
+  <path d="M235 490V230c0-94 76-170 170-170h88c94 0 170 76 170 170v260" stroke="#D3BDA3" stroke-opacity=".8" stroke-width="3"/>
+  <path d="M365 490V232c0-23 18-41 41-41h86c23 0 41 18 41 41v258" stroke="#FFF9F1" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M235 216 318 142l344 41-83 47" stroke="#FFF9F1" stroke-opacity=".48" stroke-width="2"/>
+  <ellipse cx="691" cy="472" rx="66" ry="17" fill="#745833" fill-opacity=".19" filter="url(#ball-shadow)"/>
+  <circle cx="690" cy="426" r="52" fill="url(#gold)"/>
+  <circle cx="673" cy="407" r="13" fill="#FFF6DF" fill-opacity=".58"/>
+  <path d="M650 467c24 20 57 19 80-2" stroke="#FFF0C9" stroke-opacity=".45" stroke-width="2"/>
+</svg>

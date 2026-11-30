@@ -187,7 +187,7 @@ test("waitlist endpoint stores registrations and upserts repeat email addresses"
   assert.equal(rows[0].investment_amount, validInput.investmentAmount);
   assert.equal(rows[0].investment_goal, validInput.investmentGoal);
   assert.equal(rows[0].consent_text, waitlistConsentText);
-  assert.equal(rows[0].consent_version, "interesselijst-v2");
+  assert.equal(rows[0].consent_version, "interesselijst-v3");
   assert.ok(Number.isFinite(Date.parse(rows[0].consented_at)));
 });
 

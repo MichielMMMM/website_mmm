@@ -1,6 +1,6 @@
-export const waitlistConsentVersion = "interesselijst-v2";
+export const waitlistConsentVersion = "interesselijst-v3";
 export const waitlistConsentText =
-  "Ik geef Double Digit Strategies toestemming mijn gegevens te verwerken voor mijn aanmelding op de interesselijst en mij per e-mail te informeren zodra Premie Collector – Signaaldienst beschikbaar is. Ik kan mij op ieder moment afmelden via hello@makemoremoney.nl.";
+  "Ik geef Double Digit Strategies toestemming mijn gegevens te verwerken voor mijn aanmelding op de interesselijst en mij per e-mail te informeren zodra Premie Collector – Signaaldienst beschikbaar is. Ik kan mij op ieder moment afmelden via info@doubledigitstrategies.nl.";
 
 export const optionsExperience = [
   { value: "none", label: "Geen" },

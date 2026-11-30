@@ -61,7 +61,18 @@ test("homepage is a concise overview and navigation follows the approved informa
   const preview = await page("home-preview.html");
   assert.match(preview, /Double Digit Strategies \| Realistische dubbelcijferige rendementen/);
   assert.match(preview, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(preview, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
+  assert.match(preview, /Realistisch dubbelcijferig rendement\./);
+  assert.match(preview, /10% tot 14% rendement per jaar/);
+  assert.match(preview, /afbeeldingen\/bur\.png/);
+  assert.match(preview, /Eén positie per week/);
+  assert.match(preview, /Interesselijst/);
+  assert.match(preview, /bg-\[#e7efea\]/);
+  assert.match(preview, /<a\b[^>]*href="\/premie-collector-signaaldienst"[^>]*>Premie Collector 1<\/a>/);
+  assert.match(preview, /<a\b[^>]*href="\/home-preview"[^>]*>Premie Collector 2<\/a>/);
+  assert.match(preview, /<a\b(?=[^>]*href="\/home-preview")(?=[^>]*aria-current="page")[^>]*>Premie Collector 2<\/a>/);
+  assert.match(preview, /<main class="mx-auto max-w-\[1280px\] px-4 sm:px-8 lg:px-16">/);
+  assert.match(preview, /md:grid-cols-\[minmax\(0,33fr\)_minmax\(0,37fr\)_minmax\(0,30fr\)\]/);
+  assert.match(preview, /pt-6 pb-3 md:grid-cols-/);
 });
 
 test("content depth is on its dedicated product, approach, how-it-works and results pages", async () => {
@@ -115,6 +126,17 @@ test("signup page exposes validated interest fields and a privacy link", async (
   assert.match(html, /beperkt aantal deelnemers toe/);
   assert.match(html, /garandeert geen plaats/);
   assert.match(html, /op volgorde van binnenkomst/);
+});
+
+test("privacy and signup pages use the current contact email", async () => {
+  const [privacy, signup] = await Promise.all([
+    page("privacyverklaring.html"),
+    page("aanmelden.html"),
+  ]);
+  for (const html of [privacy, signup]) {
+    assert.match(html, /info@doubledigitstrategies\.nl/);
+    assert.doesNotMatch(html, /hello@makemoremoney\.nl/);
+  }
 });
 
 test("legacy marketing routes redirect to the current public pages", async () => {

@@ -32,8 +32,8 @@ export default function PrivacyverklaringPage() {
                 <p className="mt-2">
                   Double Digit Strategies verwerkt gegevens die u invult voor de interesselijst van Premie Collector – Signaaldienst.
                   U kunt vragen stellen of uw toestemming intrekken via{" "}
-                  <a className="underline decoration-[#91b2ac] underline-offset-4" href="mailto:hello@makemoremoney.nl">
-                    hello@makemoremoney.nl
+                  <a className="underline decoration-[#91b2ac] underline-offset-4" href="mailto:info@doubledigitstrategies.nl">
+                    info@doubledigitstrategies.nl
                   </a>.
                 </p>
               </section>
