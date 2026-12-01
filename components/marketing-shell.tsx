@@ -15,7 +15,6 @@ type MarketingPage =
 
 const navItems: { href: string; label: string; page: MarketingPage }[] = [
   { href: "/premie-collector-signaaldienst", label: "Premie Collector 1", page: "product" },
-  { href: "/home-preview", label: "Premie Collector 2", page: "home" },
   { href: "/onze-aanpak", label: "Onze aanpak", page: "approach" },
   { href: "/hoe-het-werkt", label: "Hoe het werkt", page: "how-it-works" },
   { href: "/resultaten", label: "Resultaten", page: "results" },
@@ -210,7 +209,6 @@ export function MarketingFooter({
           ) : (
             <>
           <Link href="/premie-collector-signaaldienst" className="transition hover:text-[#172b48]">Premie Collector 1</Link>
-          <Link href="/home-preview" className="transition hover:text-[#172b48]">Premie Collector 2</Link>
           <Link href="/onze-aanpak" className="transition hover:text-[#172b48]">Onze aanpak</Link>
           <Link href="/hoe-het-werkt" className="transition hover:text-[#172b48]">Hoe het werkt</Link>
           <Link href="/resultaten" className="transition hover:text-[#172b48]">Resultaten</Link>

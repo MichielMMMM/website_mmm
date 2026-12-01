@@ -28,6 +28,7 @@ function assertTwoColumnSection(html, firstHeading, secondHeading) {
 test("all marketing routes are exported with their page metadata", async () => {
   const pages = await Promise.all([
     page("index.html"),
+    page("_home.html"),
     page("premie-collector-signaaldienst.html"),
     page("onze-aanpak.html"),
     page("hoe-het-werkt.html"),
@@ -56,23 +57,18 @@ test("homepage is a concise overview and navigation follows the approved informa
   const html = await page("index.html");
   assert.match(html, /Website in ontwikkeling/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.doesNotMatch(html, /Dubbelcijferig rendement begint met een systematische aanpak/);
   assert.doesNotMatch(html, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
 
-  const preview = await page("home-preview.html");
-  assert.match(preview, /Double Digit Strategies \| Realistische dubbelcijferige rendementen/);
-  assert.match(preview, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(preview, /Realistisch dubbelcijferig rendement\./);
-  assert.match(preview, /10% tot 14% rendement per jaar/);
-  assert.match(preview, /afbeeldingen\/bur\.png/);
-  assert.match(preview, /Eén positie per week/);
-  assert.match(preview, /Interesselijst/);
-  assert.match(preview, /bg-\[#e7efea\]/);
-  assert.match(preview, /<a\b[^>]*href="\/premie-collector-signaaldienst"[^>]*>Premie Collector 1<\/a>/);
-  assert.match(preview, /<a\b[^>]*href="\/home-preview"[^>]*>Premie Collector 2<\/a>/);
-  assert.match(preview, /<a\b(?=[^>]*href="\/home-preview")(?=[^>]*aria-current="page")[^>]*>Premie Collector 2<\/a>/);
-  assert.match(preview, /<main class="mx-auto max-w-\[1280px\] px-4 sm:px-8 lg:px-16">/);
-  assert.match(preview, /md:grid-cols-\[minmax\(0,33fr\)_minmax\(0,37fr\)_minmax\(0,30fr\)\]/);
-  assert.match(preview, /pt-6 pb-3 md:grid-cols-/);
+  const home = await page("_home.html");
+  assert.match(home, /Dubbelcijferig rendement begint met een systematische aanpak/);
+  assert.match(home, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(home, /href="\/_home"/);
+  assert.match(home, /Premie Collector Signaaldienst AEX/);
+  assert.match(home, /Eén positie per week/);
+  assert.match(home, /interesselijst/i);
+  assert.match(home, /bg-\[#e7efea\]/);
+  assert.doesNotMatch(home, /Premie Collector 2/);
 });
 
 test("content depth is on its dedicated product, approach, how-it-works and results pages", async () => {
@@ -148,9 +144,10 @@ test("legacy marketing routes redirect to the current public pages", async () =>
     "/dashboard /resultaten 308",
     "/mockup-home / 308",
     "/werk-in-voortgang / 308",
-    "/_home /home-preview 308",
-    "/_home/ /home-preview 308",
+    "/home-preview / 308",
+    "/home-preview/ / 308",
   ]) {
     assert.ok(redirects.includes(rule), `Missing redirect: ${rule}`);
   }
+  assert.doesNotMatch(redirects, /\/_home\s/);
 });
