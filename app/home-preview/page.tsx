@@ -61,7 +61,7 @@ export default function HomePage() {
         compact
       />
 
-      <main className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-16">
+      <main className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[5.2%]">
         <section>
           <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
             <div className="flex flex-col justify-center px-6 py-8 sm:px-9 sm:py-5 lg:px-6">
