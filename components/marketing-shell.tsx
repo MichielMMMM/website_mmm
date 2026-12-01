@@ -56,7 +56,8 @@ function NavigationLinks({
   mobile?: boolean;
   signupLabel?: string;
 }) {
-  const items = current === "home" || current === "approach" || current === "about"
+  const items = current === "home" || current === "approach" ||
+    current === "about" || current === "signup"
     ? navItems
         .filter((item) => ["product", "approach", "about"].includes(item.page))
         .map((item) => item.page === "product" ? { ...item, label: "Premie Collector" } : item)
@@ -136,7 +137,14 @@ export function MarketingHeader({
                 : "bg-[#5b9990] !text-white hover:bg-[#4b877f]"
             }`}
           >
-            {signupLabel}
+            {current === "signup" ? (
+              <>
+                <span className="min-[360px]:hidden">Interesselijst</span>
+                <span className="hidden min-[360px]:inline">{signupLabel}</span>
+              </>
+            ) : (
+              signupLabel
+            )}
           </Link>
           <details className="relative lg:hidden">
             <summary

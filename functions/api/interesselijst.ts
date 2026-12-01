@@ -21,7 +21,12 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-async function sendWaitlistEmails(env: Environment, email: string, fullName: string) {
+async function sendWaitlistEmails(
+  env: Environment,
+  email: string,
+  fullName: string,
+  phone: string | null,
+) {
   if (!env.SMTP_INFO_PASSWORD) return "not_configured";
   const transport = nodemailer.createTransport({
     host: "smtp.hostnet.nl",
@@ -60,29 +65,30 @@ async function sendWaitlistEmails(env: Environment, email: string, fullName: str
 
   const customerText = [
     `Geachte ${fullName},`,
-    "Bedankt voor uw aanmelding voor Premie Collector – Signaaldienst.",
+    "Bedankt voor uw aanmelding voor de Premie Collector Signaaldienst AEX.",
     "Uw aanmelding is ontvangen. We laten u per e-mail weten zodra de inschrijving beschikbaar is.",
     "Met vriendelijke groet,",
     "Double Digit Strategies",
   ].join("\n\n");
   const ownerText = [
-    "Nieuwe aanmelding Premie Collector – Signaaldienst",
+    "Nieuwe aanmelding Premie Collector Signaaldienst AEX",
     `Naam: ${fullName}`,
     `E-mailadres: ${email}`,
+    `Telefoonnummer: ${phone ?? "Niet opgegeven"}`,
   ].join("\n");
 
   try {
     await transport.sendMail({
       to: email,
       from: { name: "Double Digit Strategies", address: notificationSender },
-      subject: "Bevestiging aanmelding Premie Collector – Signaaldienst",
+      subject: "Bevestiging aanmelding Premie Collector Signaaldienst AEX",
       text: customerText,
       html: customerText.split("\n\n").map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("\n"),
     });
     await transport.sendMail({
       to: notificationRecipient,
       from: { name: "Double Digit Strategies", address: notificationSender },
-      subject: "Nieuwe aanmelding Premie Collector – Signaaldienst",
+      subject: "Nieuwe aanmelding Premie Collector Signaaldienst AEX",
       text: ownerText,
       html: ownerText.split("\n").map((line) => `<p>${escapeHtml(line)}</p>`).join("\n"),
     });
@@ -165,14 +171,14 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
   try {
     const result = await env.AGREEMENTS_DB.prepare(`
       INSERT INTO waitlist_signups (
-        id, full_name, email, options_experience, investment_amount, investment_goal,
+        id, full_name, first_name, last_name, email, phone,
         consent_text, consent_version, consented_at, created_at, updated_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(email) DO UPDATE SET
         full_name = excluded.full_name,
-        options_experience = excluded.options_experience,
-        investment_amount = excluded.investment_amount,
-        investment_goal = excluded.investment_goal,
+        first_name = excluded.first_name,
+        last_name = excluded.last_name,
+        phone = excluded.phone,
         consent_text = excluded.consent_text,
         consent_version = excluded.consent_version,
         consented_at = excluded.consented_at,
@@ -180,10 +186,10 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
     `).bind(
       id,
       validation.data.fullName,
+      validation.data.firstName,
+      validation.data.lastName,
       validation.data.email,
-      validation.data.optionsExperience,
-      validation.data.investmentAmount,
-      validation.data.investmentGoal,
+      validation.data.phone,
       waitlistConsentText,
       waitlistConsentVersion,
       submittedAt,
@@ -199,13 +205,18 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
     return json({ message: "Uw aanmelding kon niet worden opgeslagen. Probeer het later opnieuw." }, 503);
   }
 
-  const notificationStatus = await sendWaitlistEmails(env, validation.data.email, validation.data.fullName);
+  const notificationStatus = await sendWaitlistEmails(
+    env,
+    validation.data.email,
+    validation.data.fullName,
+    validation.data.phone,
+  );
   const notificationWarning = notificationStatus === "queued"
     ? undefined
     : "Uw aanmelding is opgeslagen, maar de bevestigingsmail kon niet worden verzonden.";
   return json({
     success: true,
-    message: "Bedankt, u staat op de interesselijst. We sturen u bericht zodra de Signaaldienst beschikbaar is.",
+    message: "Bedankt, u staat op de interesselijst. We sturen u bericht zodra de inschrijving voor de Premie Collector Signaaldienst AEX opent.",
     notificationStatus,
     notificationWarning,
   }, 201);

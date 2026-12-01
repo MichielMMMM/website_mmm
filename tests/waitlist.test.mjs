@@ -28,11 +28,10 @@ const { onRequest } = await compileModule(handlerSource, [
 
 const origin = "https://example.test";
 const validInput = {
-  fullName: "  Noor   Voorbeeld ",
+  firstName: "  Noor ",
+  lastName: " Voorbeeld ",
   email: " NOOR@EXAMPLE.TEST ",
-  optionsExperience: "some",
-  investmentAmount: "10000_to_25000",
-  investmentGoal: "supplementary_pension",
+  phone: " 06 123 45 678 ",
   consent: true,
   website: "",
 };
@@ -77,23 +76,28 @@ test("waitlist validation normalizes name and email and requires explicit consen
   assert.deepEqual(validateWaitlistInput(validInput), {
     valid: true,
     data: {
+      firstName: "Noor",
+      lastName: "Voorbeeld",
       fullName: "Noor Voorbeeld",
       email: "noor@example.test",
-      optionsExperience: "some",
-      investmentAmount: "10000_to_25000",
-      investmentGoal: "supplementary_pension",
+      phone: "06 123 45 678",
     },
   });
+  assert.equal(validateWaitlistInput({ ...validInput, phone: "" }).data.phone, null);
+  assert.equal(validateWaitlistInput({ ...validInput, phone: undefined }).valid, false);
+  assert.equal(validateWaitlistInput(Object.fromEntries(
+    Object.entries(validInput).filter(([key]) => key !== "phone"),
+  )).valid, true);
 
   for (const input of [
     null,
     { ...validInput, consent: false },
-    { ...validInput, fullName: " " },
-    { ...validInput, fullName: "a".repeat(201) },
+    { ...validInput, firstName: " " },
+    { ...validInput, lastName: "" },
+    { ...validInput, firstName: "a".repeat(81) },
     { ...validInput, email: "not-an-email" },
-    { ...validInput, optionsExperience: "unknown" },
-    { ...validInput, investmentAmount: "unknown" },
-    { ...validInput, investmentGoal: "unknown" },
+    { ...validInput, phone: "abc" },
+    { ...validInput, phone: "0".repeat(41) },
     { ...validInput, website: "spam" },
   ]) {
     assert.equal(validateWaitlistInput(input).valid, false);
@@ -150,16 +154,28 @@ test("interest-list migration preserves registrations already stored", async (co
   `).run("existing", "Noor Voorbeeld", "noor@example.test", "existing consent", "waitlist-v1", "2026-01-01", "2026-01-01", "2026-01-01");
 
   database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+  database.prepare(`
+    UPDATE waitlist_signups
+    SET options_experience = 'some',
+        investment_amount = '10000_to_25000',
+        investment_goal = 'supplementary_pension'
+    WHERE id = ?
+  `).run("existing");
+  database.exec(await readFile(path.join(root, "migrations", "0011_interesselijst_contactgegevens.sql"), "utf8"));
   const existing = database.prepare(`
-    SELECT full_name, email, options_experience, investment_amount, investment_goal
+    SELECT full_name, email, options_experience, investment_amount, investment_goal,
+           first_name, last_name, phone
     FROM waitlist_signups WHERE id = ?
   `).get("existing");
   assert.deepEqual({ ...existing }, {
     full_name: "Noor Voorbeeld",
     email: "noor@example.test",
-    options_experience: null,
-    investment_amount: null,
-    investment_goal: null,
+    options_experience: "some",
+    investment_amount: "10000_to_25000",
+    investment_goal: "supplementary_pension",
+    first_name: null,
+    last_name: null,
+    phone: null,
   });
 });
 
@@ -168,13 +184,19 @@ test("waitlist endpoint stores registrations and upserts repeat email addresses"
   context.after(() => database.close());
   database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
   database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0011_interesselijst_contactgegevens.sql"), "utf8"));
 
   const first = await onRequest({ request: makeRequest(validInput), env });
   assert.equal(first.status, 201);
   assert.equal((await first.json()).success, true);
 
   const second = await onRequest({
-    request: makeRequest({ ...validInput, fullName: "Noor Bijgewerkt" }),
+    request: makeRequest({
+      ...validInput,
+      firstName: "Noor",
+      lastName: "Bijgewerkt",
+      phone: "+31 6 12345678",
+    }),
     env,
   });
   assert.equal(second.status, 201);
@@ -182,12 +204,15 @@ test("waitlist endpoint stores registrations and upserts repeat email addresses"
   const rows = database.prepare("SELECT * FROM waitlist_signups").all();
   assert.equal(rows.length, 1);
   assert.equal(rows[0].full_name, "Noor Bijgewerkt");
+  assert.equal(rows[0].first_name, "Noor");
+  assert.equal(rows[0].last_name, "Bijgewerkt");
   assert.equal(rows[0].email, "noor@example.test");
-  assert.equal(rows[0].options_experience, validInput.optionsExperience);
-  assert.equal(rows[0].investment_amount, validInput.investmentAmount);
-  assert.equal(rows[0].investment_goal, validInput.investmentGoal);
+  assert.equal(rows[0].phone, "+31 6 12345678");
+  assert.equal(rows[0].options_experience, null);
+  assert.equal(rows[0].investment_amount, null);
+  assert.equal(rows[0].investment_goal, null);
   assert.equal(rows[0].consent_text, waitlistConsentText);
-  assert.equal(rows[0].consent_version, "interesselijst-v3");
+  assert.equal(rows[0].consent_version, "interesselijst-v4");
   assert.ok(Number.isFinite(Date.parse(rows[0].consented_at)));
 });
 
