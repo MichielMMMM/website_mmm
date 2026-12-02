@@ -20,11 +20,35 @@ const waitlistUrl = `data:text/javascript;base64,${Buffer.from(ts.transpileModul
 }).outputText).toString("base64")}`;
 const { validateWaitlistInput, waitlistConsentText } = await import(waitlistUrl);
 const handlerSource = await readFile(path.join(root, "functions", "api", "interesselijst.ts"), "utf8");
+const smtpState = { options: [], messages: [], outcomes: [] };
+globalThis.__waitlistSmtpState = smtpState;
 const { onRequest } = await compileModule(handlerSource, [
   ['"../../lib/waitlist"', JSON.stringify(waitlistUrl)],
-  ['"nodemailer"', JSON.stringify(`data:text/javascript;base64,${Buffer.from("export default { createTransport() { throw new Error('SMTP stub used'); } };").toString("base64")}`)],
+  ['"nodemailer"', JSON.stringify(`data:text/javascript;base64,${Buffer.from(`
+    export default {
+      createTransport(options) {
+        const state = globalThis.__waitlistSmtpState;
+        state.options.push(options);
+        return {
+          async sendMail(message) {
+            state.messages.push(message);
+            const outcome = state.outcomes.shift();
+            if (outcome instanceof Error) throw outcome;
+            return outcome ?? { accepted: [message.to], rejected: [] };
+          },
+          close() {},
+        };
+      },
+    };
+  `).toString("base64")}`)],
   ['"node:net"', JSON.stringify(`data:text/javascript;base64,${Buffer.from("export default { createConnection() { throw new Error('net stub used'); } };").toString("base64")}`)],
 ]);
+
+function resetSmtpState(outcomes = []) {
+  smtpState.options = [];
+  smtpState.messages = [];
+  smtpState.outcomes = [...outcomes];
+}
 
 const origin = "https://example.test";
 const validInput = {
@@ -188,7 +212,11 @@ test("waitlist endpoint stores registrations and upserts repeat email addresses"
 
   const first = await onRequest({ request: makeRequest(validInput), env });
   assert.equal(first.status, 201);
-  assert.equal((await first.json()).success, true);
+  const firstResult = await first.json();
+  assert.equal(firstResult.success, true);
+  assert.equal(firstResult.notificationStatus, "not_configured");
+  assert.match(firstResult.notificationWarning, /niet beide e-mails/);
+  assert.equal(smtpState.messages.length, 0);
 
   const second = await onRequest({
     request: makeRequest({
@@ -214,6 +242,52 @@ test("waitlist endpoint stores registrations and upserts repeat email addresses"
   assert.equal(rows[0].consent_text, waitlistConsentText);
   assert.equal(rows[0].consent_version, "interesselijst-v4");
   assert.ok(Number.isFinite(Date.parse(rows[0].consented_at)));
+});
+
+test("waitlist endpoint sends both emails and checks that SMTP accepted each recipient", async (context) => {
+  const { database, env } = makeDatabase();
+  context.after(() => database.close());
+  database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0011_interesselijst_contactgegevens.sql"), "utf8"));
+  env.SMTP_INFO_PASSWORD = "test-password";
+  resetSmtpState();
+
+  const response = await onRequest({ request: makeRequest(validInput), env });
+  const result = await response.json();
+
+  assert.equal(response.status, 201);
+  assert.equal(result.notificationStatus, "queued");
+  assert.equal(result.notificationWarning, undefined);
+  assert.deepEqual(smtpState.messages.map(({ to }) => to), [
+    "noor@example.test",
+    "michiel2@mijs.nl",
+  ]);
+  assert.equal(smtpState.options[0].host, "smtp.hostnet.nl");
+  assert.equal(smtpState.options[0].auth.user, "info@makemoremoney.nl");
+});
+
+test("waitlist endpoint reports rejected recipients while still attempting both emails", async (context) => {
+  context.mock.method(console, "error", () => {});
+  const { database, env } = makeDatabase();
+  context.after(() => database.close());
+  database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
+  database.exec(await readFile(path.join(root, "migrations", "0011_interesselijst_contactgegevens.sql"), "utf8"));
+  env.SMTP_INFO_PASSWORD = "test-password";
+  resetSmtpState([
+    { accepted: ["noor@example.test"], rejected: [] },
+    { accepted: [], rejected: ["michiel2@mijs.nl"] },
+  ]);
+
+  const response = await onRequest({ request: makeRequest(validInput), env });
+  const result = await response.json();
+
+  assert.equal(response.status, 201);
+  assert.equal(result.success, true);
+  assert.equal(result.notificationStatus, "failed");
+  assert.match(result.notificationWarning, /niet beide e-mails/);
+  assert.equal(smtpState.messages.length, 2);
 });
 
 test("waitlist endpoint reports database write failures without claiming success", async (context) => {

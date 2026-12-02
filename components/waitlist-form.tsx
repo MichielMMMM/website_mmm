@@ -12,6 +12,7 @@ export function WaitlistForm() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [notificationWarning, setNotificationWarning] = useState("");
   const sending = useRef(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -23,6 +24,7 @@ export function WaitlistForm() {
     sending.current = true;
     setPending(true);
     setError("");
+    setNotificationWarning("");
 
     try {
       const response = await fetch("/api/interesselijst", {
@@ -51,6 +53,13 @@ export function WaitlistForm() {
         return;
       }
       setSuccess(result.message);
+      setNotificationWarning(
+        "notificationWarning" in result && typeof result.notificationWarning === "string"
+          ? result.notificationWarning
+          : "notificationStatus" in result && result.notificationStatus !== "queued"
+            ? "Uw aanmelding is opgeslagen, maar niet beide e-mails zijn door de mailserver bevestigd."
+            : "",
+      );
       form.reset();
     } catch {
       setError("Uw aanmelding kon niet worden bevestigd. Controleer uw verbinding en probeer opnieuw.");
@@ -65,6 +74,9 @@ export function WaitlistForm() {
       <div role="status" className="rounded-md border border-[#dce5e1] bg-white p-5 text-[#203a57]">
         <h2 className="font-serif text-xl font-medium text-[#102746]">U staat op de interesselijst.</h2>
         <p className="mt-2 text-xs leading-5">{success}</p>
+        {notificationWarning && (
+          <p role="alert" className="mt-3 text-xs leading-5 text-[#9b3a31]">{notificationWarning}</p>
+        )}
       </div>
     );
   }

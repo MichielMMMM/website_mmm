@@ -1,6 +1,7 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import nodemailer from "nodemailer";
 import net from "node:net";
+import type { SendMailOptions } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { validateWaitlistInput, waitlistConsentText, waitlistConsentVersion } from "../../lib/waitlist";
 
@@ -27,7 +28,10 @@ async function sendWaitlistEmails(
   fullName: string,
   phone: string | null,
 ) {
-  if (!env.SMTP_INFO_PASSWORD) return "not_configured";
+  if (!env.SMTP_INFO_PASSWORD) {
+    console.error("waitlist_email_not_configured");
+    return "not_configured";
+  }
   const transport = nodemailer.createTransport({
     host: "smtp.hostnet.nl",
     port: 587,
@@ -77,25 +81,55 @@ async function sendWaitlistEmails(
     `Telefoonnummer: ${phone ?? "Niet opgegeven"}`,
   ].join("\n");
 
+  async function sendMail(
+    recipient: string,
+    recipientType: "customer" | "owner",
+    message: SendMailOptions,
+  ) {
+    try {
+      const result = await transport.sendMail(message);
+      const accepted = result.accepted.some((address) =>
+        typeof address === "string" && address.toLowerCase() === recipient.toLowerCase(),
+      );
+      if (accepted && result.rejected.length === 0) return true;
+
+      console.error("waitlist_email_recipient_not_accepted", { recipientType });
+    } catch (error) {
+      const code = error instanceof Error && "code" in error &&
+        typeof error.code === "string" && /^[A-Z_0-9]{1,40}$/.test(error.code)
+        ? error.code : "UNKNOWN";
+      const responseCode = error instanceof Error && "responseCode" in error &&
+        typeof error.responseCode === "number" ? error.responseCode : undefined;
+      const command = error instanceof Error && "command" in error &&
+        typeof error.command === "string" && /^(CONN|EHLO|HELO|STARTTLS|AUTH|MAIL FROM|RCPT TO|DATA)$/.test(error.command)
+        ? error.command : undefined;
+      const reason = error instanceof Error
+        ? ["not implemented", "not supported", "is not a function", "certificate", "ECONNREFUSED", "ECONNRESET", "timeout", "starttls", "TLS", "DNS", "socket"]
+          .find((category) => error.message.toLowerCase().includes(category.toLowerCase()))
+        : undefined;
+      console.error("waitlist_email_send_failed", { recipientType, code, responseCode, command, reason });
+    }
+    return false;
+  }
+
   try {
-    await transport.sendMail({
+    const customerSent = await sendMail(email, "customer", {
       to: email,
       from: { name: "Double Digit Strategies", address: notificationSender },
       subject: "Bevestiging aanmelding Premie Collector Signaaldienst AEX",
       text: customerText,
       html: customerText.split("\n\n").map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("\n"),
     });
-    await transport.sendMail({
+    const ownerSent = await sendMail(notificationRecipient, "owner", {
       to: notificationRecipient,
       from: { name: "Double Digit Strategies", address: notificationSender },
       subject: "Nieuwe aanmelding Premie Collector Signaaldienst AEX",
       text: ownerText,
       html: ownerText.split("\n").map((line) => `<p>${escapeHtml(line)}</p>`).join("\n"),
     });
-    return "queued";
-  } catch {
-    console.error("waitlist_email_failed");
-    return "failed";
+    return customerSent && ownerSent ? "queued" : "failed";
+  } finally {
+    transport.close();
   }
 }
 
@@ -213,7 +247,7 @@ export async function onRequest({ request, env }: { request: Request; env: Envir
   );
   const notificationWarning = notificationStatus === "queued"
     ? undefined
-    : "Uw aanmelding is opgeslagen, maar de bevestigingsmail kon niet worden verzonden.";
+    : "Uw aanmelding is opgeslagen, maar niet beide e-mails zijn door de mailserver bevestigd.";
   return json({
     success: true,
     message: "Bedankt, u staat op de interesselijst. We sturen u bericht zodra de inschrijving voor de Premie Collector Signaaldienst AEX opent.",

@@ -232,6 +232,12 @@ Configureer onder Pages > Settings > Variables and secrets:
   secret voorkomt dat de oude deployment tijdens de overstap een verkeerd
   mailboxwachtwoord gebruikt. Het oude `SMTP_PASSWORD` wordt niet meer gebruikt
   door de nieuwe Function; er is geen terugval naar de oude mailbox.
+
+De interesselijst gebruikt dezelfde `SMTP_INFO_PASSWORD` en SMTP-mailbox.
+Na een opgeslagen aanmelding verstuurt de Function een bevestiging naar de
+invuller en een aparte melding naar **michiel2@mijs.nl**. De website meldt nu
+ook wanneer beide berichten niet door de mailserver zijn geaccepteerd. Dit
+bevestigt acceptatie door Hostnet, niet bezorging in de inbox.
 - Runtime: schakel `nodejs_compat` in en gebruik compatibility date
   `2026-09-19` of later, overeenkomstig de lokale Wrangler-configuratie.
   Bestaande overige compatibility flags blijven behouden.
