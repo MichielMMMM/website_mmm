@@ -22,11 +22,7 @@ export default function PrivacyverklaringPage() {
         </section>
         <section className="bg-white">
           <div className="mx-auto max-w-[900px] px-5 py-12 sm:px-8 sm:py-16">
-            <aside className="rounded-lg border border-[#d9c99a] bg-[#fbf7e9] p-5 text-sm leading-6 text-[#5d5135]">
-              Deze verklaring is een concept. De bewaartermijn, juridische bedrijfsgegevens en details over de gegevensverwerking moeten vóór definitieve publicatie worden gecontroleerd en aangevuld.
-            </aside>
-
-            <div className="mt-8 space-y-8 text-sm leading-7 text-[#52657a]">
+            <div className="space-y-8 text-sm leading-7 text-[#52657a]">
               <section>
                 <h2 className="font-serif text-xl font-medium text-[#102746]">Wie verwerkt uw gegevens?</h2>
                 <p className="mt-2">
@@ -40,32 +36,54 @@ export default function PrivacyverklaringPage() {
 
               <section>
                 <h2 className="font-serif text-xl font-medium text-[#102746]">Welke gegevens verwerken we?</h2>
-                <p className="mt-2">
-                  Bij een aanmelding verwerken we uw naam, e-mailadres, antwoorden over ervaring met opties, de aangegeven investeringscategorie,
-                  het gekozen doel, uw toestemming en het tijdstip waarop u die toestemming gaf.
-                </p>
+                <p className="mt-2">Wanneer u zich aanmeldt voor de interesselijst kunnen wij de volgende gegevens verwerken:</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  <li>voornaam</li>
+                  <li>achternaam</li>
+                  <li>e-mailadres</li>
+                  <li>telefoonnummer (indien opgegeven)</li>
+                </ul>
+                <p className="mt-2">Daarnaast registreren wij de datum en het tijdstip van uw aanmelding.</p>
               </section>
 
               <section>
                 <h2 className="font-serif text-xl font-medium text-[#102746]">Waarvoor gebruiken we deze gegevens?</h2>
+                <p className="mt-2">Wij gebruiken deze gegevens uitsluitend om:</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  <li>uw aanmelding voor de interesselijst te verwerken;</li>
+                  <li>u te informeren wanneer de inschrijving voor de Premie Collector Signaaldienst AEX opent;</li>
+                  <li>contact met u op te nemen over uw aanmelding.</li>
+                </ul>
+                <p className="mt-2">Wij verkopen uw persoonsgegevens niet aan derden.</p>
+              </section>
+
+              <section>
+                <h2 className="font-serif text-xl font-medium text-[#102746]">Uw rechten</h2>
                 <p className="mt-2">
-                  We gebruiken de gegevens om uw aanmelding te beheren en u, met uw toestemming, per e-mail te informeren over de beschikbaarheid
-                  van Premie Collector – Signaaldienst. De gegevens worden opgeslagen in de bestaande Cloudflare D1-database die voor deze website is ingericht.
+                  U kunt verzoeken om inzage, correctie of verwijdering van uw persoonsgegevens. Ook kunt u uw toestemming op ieder moment intrekken via{" "}
+                  <a className="underline decoration-[#91b2ac] underline-offset-4" href="mailto:info@doubledigitstrategies.nl">
+                    info@doubledigitstrategies.nl
+                  </a>.
+                </p>
+                <p className="mt-2">Daarnaast heeft u het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens.</p>
+              </section>
+
+              <section>
+                <h2 className="font-serif text-xl font-medium text-[#102746]">Hoe lang bewaren wij uw gegevens?</h2>
+                <p className="mt-2">Uw gegevens worden niet langer bewaard dan noodzakelijk voor het beheren van de interesselijst en de communicatie hierover.</p>
+              </section>
+
+              <section>
+                <h2 className="font-serif text-xl font-medium text-[#102746]">Beveiliging</h2>
+                <p className="mt-2">
+                  Wij nemen passende technische en organisatorische maatregelen om uw persoonsgegevens te beschermen tegen verlies, misbruik of onbevoegde toegang.
                 </p>
               </section>
 
               <section>
-                <h2 className="font-serif text-xl font-medium text-[#102746]">Toestemming intrekken en uw rechten</h2>
+                <h2 className="font-serif text-xl font-medium text-[#102746]">Wijzigingen</h2>
                 <p className="mt-2">
-                  U kunt uw toestemming op ieder moment intrekken via het e-mailadres hierboven. U kunt ook verzoeken om inzage, correctie of verwijdering
-                  van uw gegevens. U heeft daarnaast het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="font-serif text-xl font-medium text-[#102746]">Bewaartermijn en technische verwerking</h2>
-                <p className="mt-2">
-                  De bewaartermijn en de volledige informatie over de technische verwerkers en eventuele doorgifte van gegevens worden vóór definitieve publicatie vastgesteld.
+                  Double Digit Strategies kan deze privacyverklaring aanpassen wanneer dat nodig is. Op deze pagina staat altijd de meest recente versie.
                 </p>
               </section>
             </div>

@@ -162,6 +162,32 @@ test("privacy page uses the current contact email and signup links to it", async
   assert.doesNotMatch(signup, /hello@makemoremoney\.nl/);
 });
 
+test("privacy page shows the current waitlist data practices and rights", async () => {
+  const html = await page("privacyverklaring.html");
+  assert.doesNotMatch(html, /Deze verklaring is een concept/);
+  assert.doesNotMatch(html, /antwoorden over ervaring met opties|investeringscategorie/);
+  for (const text of [
+    "Wanneer u zich aanmeldt voor de interesselijst kunnen wij de volgende gegevens verwerken:",
+    "voornaam",
+    "achternaam",
+    "e-mailadres",
+    "telefoonnummer (indien opgegeven)",
+    "Daarnaast registreren wij de datum en het tijdstip van uw aanmelding.",
+    "Wij gebruiken deze gegevens uitsluitend om:",
+    "uw aanmelding voor de interesselijst te verwerken;",
+    "u te informeren wanneer de inschrijving voor de Premie Collector Signaaldienst AEX opent;",
+    "contact met u op te nemen over uw aanmelding.",
+    "Wij verkopen uw persoonsgegevens niet aan derden.",
+    "Uw rechten",
+    "Hoe lang bewaren wij uw gegevens?",
+    "Beveiliging",
+    "Wijzigingen",
+    "Op deze pagina staat altijd de meest recente versie.",
+  ]) {
+    assert.ok(html.includes(text), `Missing privacy statement copy: ${text}`);
+  }
+});
+
 test("privacy page uses the same compact footer as the approach page", async () => {
   const [privacy, approach] = await Promise.all([
     page("privacyverklaring.html"),
