@@ -120,6 +120,16 @@ Het formulier verifieert niet de identiteit of het bestaande klant-/rekeningbezi
    Voer `migrations/0008_customer_confirmation_prefix.sql` atomair eenmaal uit
    voor deployment van de achternaamprefix. Bestaande nummers en de jaarteller
    blijven ongewijzigd. De nieuwe tabel koppelt e-mailadressen aan vaste prefixes.
+   Voer voor de interesselijst daarna, in deze volgorde, ook
+   `npx wrangler d1 execute mmm-agreements --remote --file migrations/0009_waitlist_signups.sql`,
+   `npx wrangler d1 execute mmm-agreements --remote --file migrations/0010_interesselijst_voorkeuren.sql`
+   en `npx wrangler d1 execute mmm-agreements --remote --file migrations/0011_interesselijst_contactgegevens.sql`
+   uit. De laatste migratie voegt voornaam, achternaam en telefoon toe; bestaande
+   inschrijvingen behouden hun gegevens en krijgen NULL in deze nieuwe kolommen.
+   De bestaande productie-D1 is historisch met `d1 execute` bijgewerkt en heeft
+   geen registraties in `d1_migrations`. Gebruik daarop niet `d1 migrations apply`:
+   dat zou de eerdere migraties opnieuw proberen uit te voeren. Controleer eerst
+   het schema en voer alleen nog niet toegepaste SQL-bestanden uit met `d1 execute`.
 4. Koppel bij **Workers & Pages > website-mmm > Settings > Bindings** een
    D1-database met bindingsnaam **AGREEMENTS_DB**. Koppel preview aan een aparte
    testdatabase als previews moeten kunnen registreren; gebruik daar niet de
@@ -128,7 +138,8 @@ Het formulier verifieert niet de identiteit of het bestaande klant-/rekeningbezi
    buildopdracht `npx next build` en outputmap `out` blijven gelijk.
    De map `functions` in de repositoryroot wordt door Pages afzonderlijk
    verwerkt; alleen `out` uploaden met drag-and-drop is niet voldoende.
-   `public/_routes.json` beperkt Function-aanroepen tot `/api/overeenkomst` en `/api/postcode`.
+   `public/_routes.json` beperkt Function-aanroepen tot `/api/overeenkomst`,
+   `/api/postcode`, `/api/interesselijst` en `/api/wachtlijst`.
    Controleer na deployment de pagina en een geautoriseerde testinzending in D1.
 
 Inzendingen worden in D1-tabel `agreement_acceptances` opgeslagen. Elke rij bevat

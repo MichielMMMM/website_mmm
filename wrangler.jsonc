@@ -8,7 +8,7 @@
     {
       "binding": "AGREEMENTS_DB",
       "database_name": "mmm-agreements",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "a779d82c-de08-40f1-8f6e-aa5c87cdcbe5",
       "migrations_dir": "migrations"
     }
   ]
