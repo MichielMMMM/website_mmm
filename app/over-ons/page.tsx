@@ -207,7 +207,7 @@ export default function OverOnsPage() {
               </h2>
               <div className="mt-3 space-y-3 text-xs leading-[1.55] text-[#52657a] sm:text-sm sm:leading-6">
                 <p>
-                  Premie Collector is de eerste strategie binnen Double Digit Strategies. In de toekomst willen wij aanvullende markten en diensten beschikbaar maken, zoals een volgsysteem en signaaldiensten voor andere indices.
+                  Premie Collector is de eerste strategie binnen Double Digit Strategies. In de toekomst kunnen aanvullende markten en diensten worden toegevoegd.
                 </p>
                 <p>
                   Ons doel blijft hetzelfde: beleggers helpen om op een verantwoorde en systematische manier te werken aan een aantrekkelijk rendement, met behoud van controle over hun eigen rekening.

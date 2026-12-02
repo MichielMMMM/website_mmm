@@ -84,9 +84,9 @@ test("content depth is on its dedicated product, approach, how-it-works and resu
   assert.match(product, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
   assert.match(product, /De abonnementsprijs wordt binnenkort bekendgemaakt/);
   assert.doesNotMatch(product, /Duidelijke orderinformatie|Positie volgen/);
-  assert.match(approach, /Het doel is niet om iedere marktomstandigheid winstgevend af te sluiten, maar om voor het langetermijnrendement niet afhankelijk te willen zijn van uitsluitend stijgende beurskoersen/);
-  assert.match(approach, /De principes achter Double Digit Strategies/);
-  assert.match(approach, /vooraf vastgelegde regels/i);
+  assert.match(approach, /Structureel boven spectaculair/);
+  assert.match(approach, /Regels boven voorspellingen/);
+  assert.match(approach, /vooraf vastgestelde regels/i);
   assert.match(howItWorks, /Een keer in de week ontvangt u een e-mail/);
   assert.match(howItWorks, /1 keer per week een positie/);
   assert.match(howItWorks, /SMS en e-mail bij de start van een positie/);
@@ -94,11 +94,11 @@ test("content depth is on its dedicated product, approach, how-it-works and resu
   assert.match(results, /Er worden op dit moment geen numerieke resultaten getoond/);
   assert.match(results, /Maximale drawdown/);
   assert.match(results, /Transactiekosten/);
-  assert.match(about, /Over Double Digit Strategies/);
+  assert.match(about, /Achter een sterke strategie staat een duidelijke overtuiging/);
   assert.doesNotMatch(about, /Over DDS/);
   assert.match(faq, /Wat betekent margin\?/);
   assertTwoColumnSection(product, "Wat is Premie Collector?", "Wat maakt onze aanpak anders?");
-  assertTwoColumnSection(approach, "Een dubbelcijferige doelstelling is al ambitieus", "Rendement staat nooit los van risico");
+  assertTwoColumnSection(approach, "Structureel boven spectaculair", "Regels boven voorspellingen");
   assert.doesNotMatch(results, /premie-collector-plus-versus-aex-2025/);
   for (const html of [product, approach, howItWorks, results, about, faq]) {
     assert.doesNotMatch(html, /Premie Collector Plus|Volgsysteem|watchlist/i);
@@ -108,31 +108,29 @@ test("content depth is on its dedicated product, approach, how-it-works and resu
 test("signup page exposes validated interest fields and a privacy link", async () => {
   const html = await page("aanmelden.html");
   for (const field of [
-    "Naam",
+    "Voornaam",
+    "Achternaam",
     "E-mailadres",
-    "Hoeveel ervaring heeft u met opties?",
-    "Welk bedrag zou u ongeveer willen inzetten?",
-    "Wat is uw belangrijkste doel?",
+    "Telefoonnummer (optioneel)",
     "Lees de privacyverklaring.",
   ]) {
     assert.ok(html.includes(field), `Missing signup field or notice: ${field}`);
   }
   assert.match(html, /href="\/privacyverklaring"/);
-  assert.match(html, /Zet mij op de interesselijst/);
-  assert.match(html, /beperkt aantal deelnemers toe/);
-  assert.match(html, /garandeert geen plaats/);
-  assert.match(html, /op volgorde van binnenkomst/);
+  assert.match(html, /Plaats op interesselijst/);
+  assert.match(html, /Volgorde van binnenkomst/);
+  assert.match(html, /U ontvangt als eerste informatie zodra de inschrijving wordt geopend/);
 });
 
-test("privacy and signup pages use the current contact email", async () => {
+test("privacy page uses the current contact email and signup links to it", async () => {
   const [privacy, signup] = await Promise.all([
     page("privacyverklaring.html"),
     page("aanmelden.html"),
   ]);
-  for (const html of [privacy, signup]) {
-    assert.match(html, /info@doubledigitstrategies\.nl/);
-    assert.doesNotMatch(html, /hello@makemoremoney\.nl/);
-  }
+  assert.match(privacy, /info@doubledigitstrategies\.nl/);
+  assert.doesNotMatch(privacy, /hello@makemoremoney\.nl/);
+  assert.match(signup, /href="\/privacyverklaring"/);
+  assert.doesNotMatch(signup, /hello@makemoremoney\.nl/);
 });
 
 test("legacy marketing routes redirect to the current public pages", async () => {
