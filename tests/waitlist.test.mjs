@@ -250,7 +250,7 @@ test("waitlist endpoint sends both emails and checks that SMTP accepted each rec
   database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
   database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
   database.exec(await readFile(path.join(root, "migrations", "0011_interesselijst_contactgegevens.sql"), "utf8"));
-  env.SMTP_INFO_PASSWORD = "test-password";
+  env.SMTP_DDS_PASSWORD = "test-password";
   resetSmtpState();
 
   const response = await onRequest({ request: makeRequest(validInput), env });
@@ -264,7 +264,7 @@ test("waitlist endpoint sends both emails and checks that SMTP accepted each rec
     "michiel2@mijs.nl",
   ]);
   assert.equal(smtpState.options[0].host, "smtp.hostnet.nl");
-  assert.equal(smtpState.options[0].auth.user, "info@makemoremoney.nl");
+  assert.equal(smtpState.options[0].auth.user, "info@doubledigitstrategies.nl");
 });
 
 test("waitlist endpoint reports rejected recipients while still attempting both emails", async (context) => {
@@ -274,7 +274,7 @@ test("waitlist endpoint reports rejected recipients while still attempting both 
   database.exec(await readFile(path.join(root, "migrations", "0009_waitlist_signups.sql"), "utf8"));
   database.exec(await readFile(path.join(root, "migrations", "0010_interesselijst_voorkeuren.sql"), "utf8"));
   database.exec(await readFile(path.join(root, "migrations", "0011_interesselijst_contactgegevens.sql"), "utf8"));
-  env.SMTP_INFO_PASSWORD = "test-password";
+  env.SMTP_DDS_PASSWORD = "test-password";
   resetSmtpState([
     { accepted: ["noor@example.test"], rejected: [] },
     { accepted: [], rejected: ["michiel2@mijs.nl"] },

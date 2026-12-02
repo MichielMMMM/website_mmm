@@ -233,11 +233,16 @@ Configureer onder Pages > Settings > Variables and secrets:
   mailboxwachtwoord gebruikt. Het oude `SMTP_PASSWORD` wordt niet meer gebruikt
   door de nieuwe Function; er is geen terugval naar de oude mailbox.
 
-De interesselijst gebruikt dezelfde `SMTP_INFO_PASSWORD` en SMTP-mailbox.
+De interesselijst gebruikt de afzender en SMTP-login
+**info@doubledigitstrategies.nl**. Configureer daarvoor in de productieomgeving
+van Pages het aparte secret `SMTP_DDS_PASSWORD` met het wachtwoord van die
+SMTP-mailbox. Vervang `SMTP_INFO_PASSWORD` hiervoor niet: de
+overeenkomstmails gebruiken dat secret nog voor **info@makemoremoney.nl**.
 Na een opgeslagen aanmelding verstuurt de Function een bevestiging naar de
 invuller en een aparte melding naar **michiel2@mijs.nl**. De website meldt nu
 ook wanneer beide berichten niet door de mailserver zijn geaccepteerd. Dit
-bevestigt acceptatie door Hostnet, niet bezorging in de inbox.
+bevestigt acceptatie door de SMTP-server, niet bezorging in de inbox. Een
+alleen-doorstuuradres zonder SMTP-login kan niet als SMTP-afzender worden gebruikt.
 - Runtime: schakel `nodejs_compat` in en gebruik compatibility date
   `2026-09-19` of later, overeenkomstig de lokale Wrangler-configuratie.
   Bestaande overige compatibility flags blijven behouden.

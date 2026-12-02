@@ -7,10 +7,10 @@ import { validateWaitlistInput, waitlistConsentText, waitlistConsentVersion } fr
 
 type Environment = {
   AGREEMENTS_DB?: D1Database;
-  SMTP_INFO_PASSWORD?: string;
+  SMTP_DDS_PASSWORD?: string;
 };
 
-const notificationSender = "info@makemoremoney.nl";
+const notificationSender = "info@doubledigitstrategies.nl";
 const notificationRecipient = "michiel2@mijs.nl";
 
 function escapeHtml(value: string) {
@@ -28,7 +28,7 @@ async function sendWaitlistEmails(
   fullName: string,
   phone: string | null,
 ) {
-  if (!env.SMTP_INFO_PASSWORD) {
+  if (!env.SMTP_DDS_PASSWORD) {
     console.error("waitlist_email_not_configured");
     return "not_configured";
   }
@@ -37,7 +37,7 @@ async function sendWaitlistEmails(
     port: 587,
     secure: false,
     requireTLS: true,
-    auth: { user: notificationSender, pass: env.SMTP_INFO_PASSWORD },
+    auth: { user: notificationSender, pass: env.SMTP_DDS_PASSWORD },
     tls: { servername: "smtp.hostnet.nl", minVersion: "TLSv1.2", rejectUnauthorized: true },
     connectionTimeout: 10000,
     greetingTimeout: 10000,
