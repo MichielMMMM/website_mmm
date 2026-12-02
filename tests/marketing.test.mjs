@@ -71,6 +71,35 @@ test("homepage is a concise overview and navigation follows the approved informa
   assert.doesNotMatch(home, /Premie Collector 2/);
 });
 
+test("the shared header navigation is consistent and links the logo to the homepage", async () => {
+  const pages = await Promise.all([
+    page("_home.html"),
+    page("onze-aanpak.html"),
+    page("over-ons.html"),
+    page("aanmelden.html"),
+  ]);
+  for (const html of pages) {
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header, "Expected a marketing header");
+    assert.match(header, /aria-label="Double Digit Strategies – home"/);
+    assert.match(header, /href="\/_home"/);
+    assert.match(header, /Plaats op interesselijst/);
+
+    const navs = [...header.matchAll(/<nav\b[\s\S]*?<\/nav>/g)].map(([nav]) => nav);
+    assert.equal(navs.length, 2, "Expected desktop and mobile navigation");
+    for (const nav of navs) {
+      assert.match(nav, /href="\/_home">Home<\/a>/);
+      assert.match(nav, /href="\/onze-aanpak"/);
+      assert.match(nav, /href="\/over-ons"/);
+      assert.ok(
+        nav.indexOf('href="/_home"') < nav.indexOf('href="/onze-aanpak"'),
+        "Home should appear before Onze aanpak",
+      );
+      assert.doesNotMatch(nav, /href="\/(?:premie-collector-signaaldienst|hoe-het-werkt|resultaten|faq)"/);
+    }
+  }
+});
+
 test("content depth is on its dedicated product, approach, how-it-works and results pages", async () => {
   const [product, approach, howItWorks, results, about, faq] = await Promise.all([
     page("premie-collector-signaaldienst.html"),

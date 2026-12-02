@@ -14,12 +14,9 @@ type MarketingPage =
   | "privacy";
 
 const navItems: { href: string; label: string; page: MarketingPage }[] = [
-  { href: "/premie-collector-signaaldienst", label: "Premie Collector 1", page: "product" },
+  { href: "/_home", label: "Home", page: "home" },
   { href: "/onze-aanpak", label: "Onze aanpak", page: "approach" },
-  { href: "/hoe-het-werkt", label: "Hoe het werkt", page: "how-it-works" },
-  { href: "/resultaten", label: "Resultaten", page: "results" },
   { href: "/over-ons", label: "Over ons", page: "about" },
-  { href: "/faq", label: "FAQ", page: "faq" },
 ];
 
 function BrandLockup({ compact = false }: { compact?: boolean }) {
@@ -49,25 +46,18 @@ function BrandLockup({ compact = false }: { compact?: boolean }) {
 function NavigationLinks({
   current,
   mobile = false,
-  signupLabel = "Aanmelden",
+  signupLabel = "Plaats op interesselijst",
 }: {
   current: MarketingPage;
   mobile?: boolean;
   signupLabel?: string;
 }) {
-  const items = current === "home" || current === "approach" ||
-    current === "about" || current === "signup"
-    ? navItems
-        .filter((item) => ["product", "approach", "about"].includes(item.page))
-        .map((item) => item.page === "product" ? { ...item, label: "Premie Collector" } : item)
-    : navItems;
-
   return (
     <nav
       aria-label={mobile ? "Mobiele navigatie" : "Hoofdnavigatie"}
       className={mobile ? "grid gap-1" : "hidden items-center gap-2 lg:flex xl:gap-5"}
     >
-      {items.map((item) => {
+      {navItems.map((item) => {
         const active = item.page === current;
         return (
           <Link
@@ -99,8 +89,8 @@ function NavigationLinks({
 
 export function MarketingHeader({
   current,
-  homeHref = "/",
-  signupLabel = "Aanmelden",
+  homeHref = "/_home",
+  signupLabel = "Plaats op interesselijst",
   signupVariant = "solid",
   tagline = "Systematische beleggingssignalen",
   compact = false,
@@ -202,13 +192,11 @@ export function MarketingFooter({
         <div className={`flex flex-wrap items-center gap-y-2 text-[#6b7b90] ${compact ? "gap-x-4 text-[0.6rem]" : "gap-x-5 text-xs"}`}>
           {home ? (
             <>
-              <Link href="/premie-collector-signaaldienst" className="transition hover:text-[#172b48]">Premie Collector</Link>
               <Link href="/onze-aanpak" className="transition hover:text-[#172b48]">Onze aanpak</Link>
               <Link href="/over-ons" className="transition hover:text-[#172b48]">Over ons</Link>
             </>
           ) : (
             <>
-          <Link href="/premie-collector-signaaldienst" className="transition hover:text-[#172b48]">Premie Collector 1</Link>
           <Link href="/onze-aanpak" className="transition hover:text-[#172b48]">Onze aanpak</Link>
           <Link href="/hoe-het-werkt" className="transition hover:text-[#172b48]">Hoe het werkt</Link>
           <Link href="/resultaten" className="transition hover:text-[#172b48]">Resultaten</Link>
