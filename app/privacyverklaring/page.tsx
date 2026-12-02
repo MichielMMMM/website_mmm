@@ -72,7 +72,11 @@ export default function PrivacyverklaringPage() {
           </div>
         </section>
       </main>
-      <MarketingFooter />
+      <MarketingFooter
+        compact
+        home
+        disclaimer="Beleggen brengt risico's met zich mee. U kunt uw inleg verliezen. Resultaten uit het verleden bieden geen garantie voor de toekomst."
+      />
     </div>
   );
 }

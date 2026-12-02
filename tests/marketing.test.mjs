@@ -162,6 +162,18 @@ test("privacy page uses the current contact email and signup links to it", async
   assert.doesNotMatch(signup, /hello@makemoremoney\.nl/);
 });
 
+test("privacy page uses the same compact footer as the approach page", async () => {
+  const [privacy, approach] = await Promise.all([
+    page("privacyverklaring.html"),
+    page("onze-aanpak.html"),
+  ]);
+  const footerWithDisclaimer = (html) =>
+    html.match(/<footer\b[\s\S]*?<\/footer>(?:<p\b[^>]*>[\s\S]*?<\/p>)?/)?.[0];
+
+  assert.ok(footerWithDisclaimer(privacy), "Expected a privacy page footer");
+  assert.equal(footerWithDisclaimer(privacy), footerWithDisclaimer(approach));
+});
+
 test("legacy marketing routes redirect to the current public pages", async () => {
   const redirects = await page("_redirects");
   for (const rule of [
