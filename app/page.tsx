@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { ContactEmailButton } from "@/components/contact-email-button";
 
 export const metadata: Metadata = {
   title: "Website in ontwikkeling | Double Digit Strategies",
@@ -29,12 +29,11 @@ export default function UnderConstructionPage() {
         <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-[#52657a]">
           We werken aan de website van Double Digit Strategies. Binnenkort vindt u hier meer informatie over onze systematische beleggingsstrategieën.
         </p>
-        <Link
-          href="mailto:info@doubledigitstrategies.nl"
+        <ContactEmailButton
           className="mt-7 inline-flex items-center justify-center rounded-md bg-[#5b9990] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4b877f]"
         >
           Neem contact op
-        </Link>
+        </ContactEmailButton>
       </section>
     </main>
   );

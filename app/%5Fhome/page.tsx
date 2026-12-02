@@ -64,7 +64,7 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[5.2%]">
         <section>
-          <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+          <div className="grid items-center gap-6 lg:items-start lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
             <div className="flex flex-col justify-center px-2 py-8 sm:px-5 lg:px-0">
               <p className="mb-4 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-[#5b9990]">
                 Systematische beleggingsstrategieën
@@ -91,7 +91,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="relative mx-auto aspect-[1.3] w-full max-w-[560px] overflow-hidden rounded-md">
+            <div className="relative mx-auto aspect-[1.3] w-full max-w-[560px] overflow-hidden rounded-md lg:mt-8 lg:aspect-[1.4] lg:w-[93%] lg:max-w-[520px] xl:aspect-[1.7]">
               <Image
                 src="/afbeeldingen/bur.png"
                 alt="Een rustige werkplek met laptop, notitieblok, smartphone en plant"
@@ -100,13 +100,6 @@ export default function HomePage() {
                 priority
                 className="object-cover"
               />
-              <div className="absolute right-0 top-0 bg-[#faf9f5]/90 px-4 py-5 font-serif text-xs italic leading-5 text-[#102746] sm:px-5 sm:py-6">
-                Discipline<br />
-                vandaag.<br />
-                Meer mogelijkheden<br />
-                morgen.
-                <span className="mt-2 block h-px w-12 bg-[#5b9990]" />
-              </div>
             </div>
           </div>
         </section>

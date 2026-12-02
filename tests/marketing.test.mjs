@@ -12,6 +12,12 @@ const stylesheet = async () => {
   assert.ok(files.length, "Expected exported CSS bundles");
   return (await Promise.all(files.map((name) => readFile(path.join(directory, name), "utf8")))).join("\n");
 };
+const scripts = async () => {
+  const directory = path.join(output, "_next", "static", "chunks");
+  const files = (await readdir(directory)).filter((name) => name.endsWith(".js"));
+  assert.ok(files.length, "Expected exported JavaScript bundles");
+  return (await Promise.all(files.map((name) => readFile(path.join(directory, name), "utf8")))).join("\n");
+};
 
 function assertTwoColumnSection(html, firstHeading, secondHeading) {
   const firstHeadingIndex = html.indexOf(firstHeading);
@@ -64,6 +70,7 @@ test("homepage is a concise overview and navigation follows the approved informa
   assert.match(home, /Dubbelcijferig rendement begint met een systematische aanpak/);
   assert.match(home, /<meta name="robots" content="noindex, nofollow"/);
   assert.match(home, /href="\/_home"/);
+  assert.doesNotMatch(home, /Discipline|vandaag\.|Meer mogelijkheden|morgen\./);
   assert.match(home, /Premie Collector Signaaldienst AEX/);
   assert.match(home, /Eén positie per week/);
   assert.match(home, /interesselijst/i);
@@ -152,11 +159,19 @@ test("signup page exposes validated interest fields and a privacy link", async (
 });
 
 test("privacy page uses the current contact email and signup links to it", async () => {
-  const [privacy, signup] = await Promise.all([
+  const [privacy, signup, underConstruction, bundles] = await Promise.all([
     page("privacyverklaring.html"),
     page("aanmelden.html"),
+    page("index.html"),
+    scripts(),
   ]);
-  assert.match(privacy, /info@doubledigitstrategies\.nl/);
+  assert.match(privacy, /info \[at\] doubledigitstrategies \[dot\] com/);
+  assert.doesNotMatch(privacy, /info@doubledigitstrategies\.(?:nl|com)/);
+  assert.doesNotMatch(underConstruction, /info@doubledigitstrategies\.(?:nl|com)/);
+  assert.doesNotMatch(privacy, /mailto:/);
+  assert.doesNotMatch(underConstruction, /mailto:/);
+  assert.doesNotMatch(bundles, /info@doubledigitstrategies\.(?:nl|com)/);
+  assert.match(underConstruction, /Neem contact op/);
   assert.doesNotMatch(privacy, /hello@makemoremoney\.nl/);
   assert.match(signup, /href="\/privacyverklaring"/);
   assert.doesNotMatch(signup, /hello@makemoremoney\.nl/);

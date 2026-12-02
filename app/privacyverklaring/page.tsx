@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactEmailButton } from "@/components/contact-email-button";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
 
 export const metadata: Metadata = {
@@ -28,9 +29,9 @@ export default function PrivacyverklaringPage() {
                 <p className="mt-2">
                   Double Digit Strategies verwerkt gegevens die u invult voor de interesselijst van Premie Collector – Signaaldienst.
                   U kunt vragen stellen of uw toestemming intrekken via{" "}
-                  <a className="underline decoration-[#91b2ac] underline-offset-4" href="mailto:info@doubledigitstrategies.nl">
-                    info@doubledigitstrategies.nl
-                  </a>.
+                  <ContactEmailButton className="underline decoration-[#91b2ac] underline-offset-4">
+                    info [at] doubledigitstrategies [dot] com
+                  </ContactEmailButton>.
                 </p>
               </section>
 
@@ -61,9 +62,9 @@ export default function PrivacyverklaringPage() {
                 <h2 className="font-serif text-xl font-medium text-[#102746]">Uw rechten</h2>
                 <p className="mt-2">
                   U kunt verzoeken om inzage, correctie of verwijdering van uw persoonsgegevens. Ook kunt u uw toestemming op ieder moment intrekken via{" "}
-                  <a className="underline decoration-[#91b2ac] underline-offset-4" href="mailto:info@doubledigitstrategies.nl">
-                    info@doubledigitstrategies.nl
-                  </a>.
+                  <ContactEmailButton className="underline decoration-[#91b2ac] underline-offset-4">
+                    info [at] doubledigitstrategies [dot] com
+                  </ContactEmailButton>.
                 </p>
                 <p className="mt-2">Daarnaast heeft u het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens.</p>
               </section>
