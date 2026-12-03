@@ -159,20 +159,20 @@ export default function HomePage() {
         <section className="border-t border-[#e5e9e7]">
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-0">
             <article className="lg:pr-8">
-              <p className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-[#5b9990]">
-                De eerste beschikbare dienst
-              </p>
-              <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
-                <h2 className="whitespace-nowrap font-serif text-[1.55rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#102746] sm:text-[1.75rem] lg:text-[1.9rem]">
-                  Premie Collector Signaaldienst AEX
-                </h2>
-                <aside className="ml-auto flex shrink-0 items-baseline gap-2 rounded-md bg-[#e7efea] px-2.5 py-2 text-[#203a57]">
-                  <p className="font-serif text-sm font-semibold leading-5 text-[#5b9990] lg:text-base">Doelstelling</p>
-                  <p className="whitespace-nowrap font-serif text-sm font-semibold leading-5 text-[#5b9990] lg:text-base">
-                    12% - 16% per jaar
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[#5b9990]">
+                  De eerste beschikbare dienst
+                </p>
+                <aside className="flex shrink-0 items-baseline gap-1.5 rounded-md bg-[#e7efea] px-1 py-1 text-[#203a57]">
+                  <p className="font-serif text-[0.68rem] font-semibold leading-4 text-[#5b9990]">Doelstelling</p>
+                  <p className="whitespace-nowrap font-serif text-[0.68rem] font-semibold leading-4 text-[#5b9990]">
+                    12–16% per jaar
                   </p>
                 </aside>
               </div>
+              <h2 className="whitespace-nowrap font-serif text-[1.15rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#102746] sm:text-[1.6rem] lg:text-[1.7rem]">
+                Premie Collector Signaaldienst AEX
+              </h2>
               <p className="mt-3 text-sm leading-6 text-[#52657a]">
                 Met de Premie Collector Signaaldienst AEX ontvangt u een melding wanneer een positie wordt geopend, aangepast of gesloten. U voert de transacties zelf uit via uw eigen broker en behoudt daarmee volledige controle over uw rekening.
               </p>

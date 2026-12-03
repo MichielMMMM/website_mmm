@@ -69,7 +69,7 @@ test("homepage is a concise overview and navigation follows the approved informa
   const home = await page("_home.html");
   assert.match(home, /Dubbelcijferig rendement begint met een systematische aanpak/);
   assert.match(home, /Doelstelling/);
-  assert.match(home, /12% - 16% per jaar/);
+  assert.match(home, /12–16% per jaar/);
   assert.match(home, /<meta name="robots" content="noindex, nofollow"/);
   assert.match(home, /href="\/_home"/);
   assert.doesNotMatch(home, /Discipline|vandaag\.|Meer mogelijkheden|morgen\./);
