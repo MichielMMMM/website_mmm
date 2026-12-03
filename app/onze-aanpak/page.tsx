@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/onze-aanpak",
   title: "Onze aanpak | Double Digit Strategies",
   description:
     "Waarom Double Digit Strategies bestaat en hoe wij naar beleggen kijken: structureel boven spectaculair, met regels, discipline en transparantie.",
-};
+});
 
 function LineIcon({ name }: { name: "chart" | "rules" | "shield" | "document" }) {
   return (

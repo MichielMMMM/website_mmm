@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/hoe-het-werkt",
   title: "Hoe het werkt | Premie Collector – Signaaldienst",
   description:
     "Lees hoe u een signaal ontvangt, beoordeelt en zelf uitvoert via uw eigen brokerrekening.",
-};
+});
 
 export default function HoeHetWerktPage() {
   return (

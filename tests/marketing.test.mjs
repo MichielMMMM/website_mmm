@@ -61,17 +61,16 @@ test("marketing sections export compact responsive spacing without changing the 
 
 test("homepage is a concise overview and navigation follows the approved information architecture", async () => {
   const html = await page("index.html");
-  assert.match(html, /Website in ontwikkeling/);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
-  assert.doesNotMatch(html, /Dubbelcijferig rendement begint met een systematische aanpak/);
+  assert.match(html, /Dubbelcijferig rendement begint met een systematische aanpak/);
+  assert.doesNotMatch(html, /<meta name="robots" content="(?:noindex|nofollow)/);
   assert.doesNotMatch(html, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
 
   const home = await page("_home.html");
   assert.match(home, /Dubbelcijferig rendement begint met een systematische aanpak/);
   assert.match(home, /Doelstelling/);
   assert.match(home, /12–16% per jaar/);
-  assert.match(home, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(home, /href="\/_home"/);
+  assert.doesNotMatch(home, /<meta name="robots" content="(?:noindex|nofollow)/);
+  assert.doesNotMatch(home, /href="\/_home"/);
   assert.doesNotMatch(home, /Discipline|vandaag\.|Meer mogelijkheden|morgen\./);
   assert.match(home, /Premie Collector Signaaldienst AEX/);
   assert.match(home, /Eén positie per week/);
@@ -95,7 +94,7 @@ test("marketing pages only link to the four public pages and the privacy notice"
     page("privacyverklaring.html"),
   ]);
   const allowedDestinations = new Set([
-    "/_home",
+    "/",
     "/onze-aanpak",
     "/over-ons",
     "/aanmelden",
@@ -124,17 +123,17 @@ test("the shared header navigation is consistent and links the logo to the homep
     const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
     assert.ok(header, "Expected a marketing header");
     assert.match(header, /aria-label="Double Digit Strategies – home"/);
-    assert.match(header, /href="\/_home"/);
+    assert.match(header, /href="\/"/);
     assert.match(header, /Plaats op interesselijst/);
 
     const navs = [...header.matchAll(/<nav\b[\s\S]*?<\/nav>/g)].map(([nav]) => nav);
     assert.equal(navs.length, 2, "Expected desktop and mobile navigation");
     for (const nav of navs) {
-      assert.match(nav, /href="\/_home">Home<\/a>/);
+      assert.match(nav, /href="\/">Home<\/a>/);
       assert.match(nav, /href="\/onze-aanpak"/);
       assert.match(nav, /href="\/over-ons"/);
       assert.ok(
-        nav.indexOf('href="/_home"') < nav.indexOf('href="/onze-aanpak"'),
+        nav.indexOf('href="/"') < nav.indexOf('href="/onze-aanpak"'),
         "Home should appear before Onze aanpak",
       );
       assert.doesNotMatch(nav, /href="\/(?:premie-collector-signaaldienst|hoe-het-werkt|resultaten|faq)"/);
@@ -200,7 +199,7 @@ test("signup page exposes validated interest fields and a privacy link", async (
 });
 
 test("privacy page uses the current contact email and signup links to it", async () => {
-  const [privacy, signup, underConstruction, bundles] = await Promise.all([
+  const [privacy, signup, homepage, bundles] = await Promise.all([
     page("privacyverklaring.html"),
     page("aanmelden.html"),
     page("index.html"),
@@ -208,11 +207,11 @@ test("privacy page uses the current contact email and signup links to it", async
   ]);
   assert.match(privacy, /info \[at\] doubledigitstrategies \[dot\] com/);
   assert.doesNotMatch(privacy, /info@doubledigitstrategies\.(?:nl|com)/);
-  assert.doesNotMatch(underConstruction, /info@doubledigitstrategies\.(?:nl|com)/);
+  assert.doesNotMatch(homepage, /info@doubledigitstrategies\.(?:nl|com)/);
   assert.doesNotMatch(privacy, /mailto:/);
-  assert.doesNotMatch(underConstruction, /mailto:/);
+  assert.doesNotMatch(homepage, /mailto:/);
   assert.doesNotMatch(bundles, /info@doubledigitstrategies\.(?:nl|com)/);
-  assert.match(underConstruction, /Neem contact op/);
+  assert.match(homepage, /Systematische beleggingsstrategieën/);
   assert.doesNotMatch(privacy, /hello@makemoremoney\.nl/);
   assert.match(signup, /href="\/privacyverklaring"/);
   assert.doesNotMatch(signup, /hello@makemoremoney\.nl/);
@@ -270,5 +269,5 @@ test("legacy marketing routes redirect to the current public pages", async () =>
   ]) {
     assert.ok(redirects.includes(rule), `Missing redirect: ${rule}`);
   }
-  assert.doesNotMatch(redirects, /\/_home\s/);
+  assert.match(redirects, /\/_home \/ 308/);
 });

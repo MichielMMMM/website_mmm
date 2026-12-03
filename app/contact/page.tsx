@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/contact",
   title: "Contact | Double Digit Strategies",
   description: "Neem contact op met Double Digit Strategies voor vragen over Premie Collector – Signaaldienst.",
-};
+});
 
 export default function ContactPage() {
   return (

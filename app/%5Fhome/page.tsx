@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Double Digit Strategies | Systematische beleggingsstrategieën",
-  description:
-    "Double Digit Strategies ontwikkelt beleggingsstrategieën die zijn ontworpen om structureel dubbelcijferige rendementen te realiseren.",
-  robots: { index: false, follow: false },
+export const metadata = {
+  ...createPageMetadata({
+    path: "/",
+    title: "Double Digit Strategies | Systematische beleggingsstrategieën",
+    description:
+      "Double Digit Strategies ontwikkelt beleggingsstrategieën die zijn ontworpen om structureel dubbelcijferige rendementen te realiseren.",
+  }),
 };
 
 const serviceFeatures = [
@@ -56,7 +58,7 @@ export default function HomePage() {
     <div className="marketing-content min-h-screen bg-[#faf9f5] text-[#172b48]">
       <MarketingHeader
         current="home"
-        homeHref="/_home"
+        homeHref="/"
         signupLabel="Plaats op interesselijst"
         tagline="Systematische beleggingsstrategieën"
         compact

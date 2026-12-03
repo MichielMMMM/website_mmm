@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/over-ons",
   title: "Over ons | Double Digit Strategies",
   description:
     "Ontdek de overtuigingen en principes achter Double Digit Strategies en de Premie Collector Signaaldienst AEX.",
-};
+});
 
 const principles = [
   {

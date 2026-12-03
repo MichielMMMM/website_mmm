@@ -1,10 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Resultaten | Premie Collector – Signaaldienst",
-  description: "Bekijk de rendementen, verliesperiodes, kosten en aannames die voor Premie Collector worden gepubliceerd.",
+export const metadata = {
+  ...createPageMetadata({
+    path: "/resultaten",
+    title: "Resultaten | Premie Collector – Signaaldienst",
+    description: "Bekijk de rendementen, verliesperiodes, kosten en aannames die voor Premie Collector worden gepubliceerd.",
+  }),
+  robots: { index: false, follow: true },
 };
 
 const metrics = [

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
 import { WaitlistForm } from "@/components/waitlist-form";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/aanmelden",
   title: "Interesselijst | Premie Collector Signaaldienst AEX",
   description:
     "Meld u aan voor de interesselijst van de Premie Collector Signaaldienst AEX en ontvang als eerste bericht zodra de inschrijving opent.",
-};
+});
 
 const benefits = [
   {

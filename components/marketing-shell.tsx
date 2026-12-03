@@ -14,7 +14,7 @@ type MarketingPage =
   | "privacy";
 
 const navItems: { href: string; label: string; page: MarketingPage }[] = [
-  { href: "/_home", label: "Home", page: "home" },
+  { href: "/", label: "Home", page: "home" },
   { href: "/onze-aanpak", label: "Onze aanpak", page: "approach" },
   { href: "/over-ons", label: "Over ons", page: "about" },
 ];
@@ -89,7 +89,7 @@ function NavigationLinks({
 
 export function MarketingHeader({
   current,
-  homeHref = "/_home",
+  homeHref = "/",
   signupLabel = "Plaats op interesselijst",
   signupVariant = "solid",
   tagline = "Systematische beleggingssignalen",

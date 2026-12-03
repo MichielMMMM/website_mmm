@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/premie-collector-signaaldienst",
   title: "Premie Collector – Signaaldienst | Double Digit Strategies",
-  description:
-    "Ontdek Premie Collector – Signaaldienst: systematische signalen voor AEX-opties met een doelstelling van gemiddeld 12% tot 16% rendement per jaar.",
-};
+  description: "Ontdek Premie Collector – Signaaldienst: systematische signalen voor AEX-opties met een doelstelling van gemiddeld 12% tot 16% rendement per jaar.",
+});
 
 const productFacts = [
   { value: "AEX", label: "Opties op de AEX-index" },
@@ -23,8 +23,26 @@ const advantages = [
 ];
 
 export default function PremieCollectorSignaaldienstPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Premie Collector – Signaaldienst",
+    description:
+      "Systematische signaaldienst voor opties op de AEX. De gebruiker voert transacties zelf uit via de eigen beleggingsrekening.",
+    provider: {
+      "@type": "Organization",
+      name: "Double Digit Strategies",
+      url: "https://doubledigitstrategies.com",
+    },
+    areaServed: "NL",
+  };
+
   return (
     <div className="marketing-content min-h-screen bg-white text-[#172b48]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <MarketingHeader current="product" />
 
       <main>

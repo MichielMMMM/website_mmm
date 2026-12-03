@@ -1,15 +1,34 @@
-import type { Metadata } from "next";
 import { FaqList } from "@/components/faq-list";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
+import { createPageMetadata } from "@/lib/seo";
+import { frequentlyAskedQuestions } from "@/lib/marketing-content";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/faq",
   title: "Veelgestelde vragen | Premie Collector – Signaaldienst",
   description: "Antwoorden op vragen over opties, signalen, risico's, kapitaal en de rendementsdoelstelling van Premie Collector – Signaaldienst.",
-};
+});
 
 export default function FaqPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: frequentlyAskedQuestions.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <div className="marketing-content min-h-screen bg-white text-[#172b48]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <MarketingHeader current="faq" />
       <main>
         <section className="bg-[#eaf1f3]">
