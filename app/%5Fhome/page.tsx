@@ -82,12 +82,6 @@ export default function HomePage() {
                 >
                   Plaats op interesselijst
                 </Link>
-                <Link
-                  href="/premie-collector-signaaldienst"
-                  className="inline-flex items-center gap-2 border-b border-[#9d9a8b] pb-1 text-sm font-medium text-[#27352e] transition hover:text-[#28604d]"
-                >
-                  Ontdek Premie Collector <span aria-hidden="true">→</span>
-                </Link>
               </div>
             </div>
 
@@ -168,18 +162,20 @@ export default function HomePage() {
               <p className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-[#5b9990]">
                 De eerste beschikbare dienst
               </p>
-              <h2 className="font-serif text-[1.7rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#102746] sm:text-3xl">
-                Premie Collector Signaaldienst AEX
-              </h2>
+              <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
+                <h2 className="whitespace-nowrap font-serif text-[1.55rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#102746] sm:text-[1.75rem] lg:text-[1.9rem]">
+                  Premie Collector Signaaldienst AEX
+                </h2>
+                <aside className="ml-auto flex shrink-0 items-baseline gap-2 rounded-md bg-[#e7efea] px-2.5 py-2 text-[#203a57]">
+                  <p className="font-serif text-sm font-semibold leading-5 text-[#5b9990] lg:text-base">Doelstelling</p>
+                  <p className="whitespace-nowrap font-serif text-sm font-semibold leading-5 text-[#5b9990] lg:text-base">
+                    12% - 16% per jaar
+                  </p>
+                </aside>
+              </div>
               <p className="mt-3 text-sm leading-6 text-[#52657a]">
                 Met de Premie Collector Signaaldienst AEX ontvangt u een melding wanneer een positie wordt geopend, aangepast of gesloten. U voert de transacties zelf uit via uw eigen broker en behoudt daarmee volledige controle over uw rekening.
               </p>
-              <Link
-                href="/hoe-het-werkt"
-                className="mt-4 inline-flex text-sm font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4 transition hover:text-[#4b877f]"
-              >
-                Ontdek hoe het werkt <span aria-hidden="true" className="ml-1">→</span>
-              </Link>
             </article>
 
             <ul className="grid gap-5 border-t border-[#dce5e1] pt-6 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">

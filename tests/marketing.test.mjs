@@ -68,6 +68,8 @@ test("homepage is a concise overview and navigation follows the approved informa
 
   const home = await page("_home.html");
   assert.match(home, /Dubbelcijferig rendement begint met een systematische aanpak/);
+  assert.match(home, /Doelstelling/);
+  assert.match(home, /12% - 16% per jaar/);
   assert.match(home, /<meta name="robots" content="noindex, nofollow"/);
   assert.match(home, /href="\/_home"/);
   assert.doesNotMatch(home, /Discipline|vandaag\.|Meer mogelijkheden|morgen\./);
@@ -75,7 +77,40 @@ test("homepage is a concise overview and navigation follows the approved informa
   assert.match(home, /Eén positie per week/);
   assert.match(home, /interesselijst/i);
   assert.match(home, /bg-\[#e7efea\]/);
+  assert.doesNotMatch(home, /href="\/(?:premie-collector-signaaldienst|hoe-het-werkt)"/);
   assert.doesNotMatch(home, /Premie Collector 2/);
+});
+
+test("marketing pages only link to the four public pages and the privacy notice", async () => {
+  const pages = await Promise.all([
+    page("_home.html"),
+    page("onze-aanpak.html"),
+    page("over-ons.html"),
+    page("aanmelden.html"),
+    page("premie-collector-signaaldienst.html"),
+    page("hoe-het-werkt.html"),
+    page("resultaten.html"),
+    page("faq.html"),
+    page("contact.html"),
+    page("privacyverklaring.html"),
+  ]);
+  const allowedDestinations = new Set([
+    "/_home",
+    "/onze-aanpak",
+    "/over-ons",
+    "/aanmelden",
+    "/privacyverklaring",
+  ]);
+  const destinations = pages.flatMap((html) =>
+    [...html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)].map(([, href]) => href),
+  );
+  assert.ok(destinations.length, "Expected internal marketing links");
+  for (const destination of destinations) {
+    assert.ok(
+      allowedDestinations.has(destination),
+      `Unexpected internal marketing link: ${destination}`,
+    );
+  }
 });
 
 test("the shared header navigation is consistent and links the logo to the homepage", async () => {
@@ -117,13 +152,13 @@ test("content depth is on its dedicated product, approach, how-it-works and resu
     page("faq.html"),
   ]);
   assert.match(product, /Premie Collector – Signaaldienst/);
-  assert.match(product, /Streven naar 10% tot 14% gemiddeld rendement per jaar/);
+  assert.match(product, /Streven naar 12% tot 16% gemiddeld rendement per jaar/);
   assert.match(product, /De abonnementsprijs wordt binnenkort bekendgemaakt/);
   assert.doesNotMatch(product, /Duidelijke orderinformatie|Positie volgen/);
   assert.match(approach, /Structureel boven spectaculair/);
   assert.match(approach, /Regels boven voorspellingen/);
   assert.match(approach, /vooraf vastgestelde regels/i);
-  assert.match(howItWorks, /Een keer in de week ontvangt u een e-mail/);
+  assert.match(howItWorks, /Eén keer per week ontvangt u een e-mail/);
   assert.match(howItWorks, /1 keer per week een positie/);
   assert.match(howItWorks, /SMS en e-mail bij de start van een positie/);
   assert.doesNotMatch(howItWorks, /Illustratief voorbeeld|Praktisch voorbereid|Geen vaste tijdsduur/);
@@ -133,6 +168,12 @@ test("content depth is on its dedicated product, approach, how-it-works and resu
   assert.match(about, /Achter een sterke strategie staat een duidelijke overtuiging/);
   assert.doesNotMatch(about, /Over DDS/);
   assert.match(faq, /Wat betekent margin\?/);
+  assert.match(product, /meer dan 20 jaar backtesting/);
+  assert.match(product, /wanneer u stopt/);
+  assert.match(product, /Een deel van het belegde vermogen/);
+  assert.match(about, /Geen belofte van snelle rijkdom/);
+  assert.match(faq, /gemiddeld rendement van 12% tot 16% per jaar/);
+  assert.doesNotMatch(product, /10% tot 14%/);
   assertTwoColumnSection(product, "Wat is Premie Collector?", "Wat maakt onze aanpak anders?");
   assertTwoColumnSection(approach, "Structureel boven spectaculair", "Regels boven voorspellingen");
   assert.doesNotMatch(results, /premie-collector-plus-versus-aex-2025/);

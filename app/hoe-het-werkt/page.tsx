@@ -38,7 +38,7 @@ export default function HoeHetWerktPage() {
                   Een duidelijke positie, gevolgd op uw eigen rekening
                 </h2>
                 <p className="mt-5 max-w-2xl text-sm leading-7 text-[#52657a]">
-                  Een keer in de week ontvangt u een e-mail waarin concreet staat weergegeven welke positie wij innemen. Deze positie is gebaseerd op onze{" "}
+                  Eén keer per week ontvangt u een e-mail waarin concreet staat weergegeven welke positie wij innemen. Deze positie is gebaseerd op onze{" "}
                   <Link href="/onze-aanpak" className="font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4">
                     strategieën
                   </Link>
@@ -71,17 +71,17 @@ export default function HoeHetWerktPage() {
           <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-[5.2%] lg:py-16">
             <div>
               <h2 className="font-serif text-2xl font-medium text-[#102746]">
-                Meer over Premie Collector?
+                Interesse in Premie Collector?
               </h2>
               <p className="mt-2 text-sm text-[#52657a]">
-                Lees over het product en meld u aan voor de interesselijst.
+                Meld u aan voor de interesselijst van Premie Collector – Signaaldienst.
               </p>
             </div>
             <Link
-              href="/premie-collector-signaaldienst"
+              href="/aanmelden"
               className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#5b9990] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4b877f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24475a]"
             >
-              Bekijk Premie Collector
+              Plaats op interesselijst
             </Link>
           </div>
         </section>

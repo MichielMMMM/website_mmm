@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const benefits = [
   {
     icon: "bell",
-    title: "Als eerste bericht",
+    title: "Als eerste op de hoogte",
     description:
       "U ontvangt als eerste informatie zodra de inschrijving wordt geopend.",
   },

@@ -33,10 +33,10 @@ export const frequentlyAskedQuestions = [
   },
   {
     question: "Wat is de rendementsdoelstelling?",
-    answer: "De doelstelling is een gemiddeld rendement van 10% tot 14% per jaar. Dit is een doelstelling, geen toezegging of garantie; het werkelijke resultaat kan lager of negatief zijn.",
+    answer: "De doelstelling is een gemiddeld rendement van 12% tot 16% per jaar. Dit is een doelstelling, geen toezegging of garantie; het werkelijke resultaat kan lager of negatief zijn.",
   },
   {
-    question: "Waarom is de doelstelling 10% tot 14%?",
+    question: "Waarom is de doelstelling 12% tot 16%?",
     answer: "We streven bewust naar een realistische dubbelcijferige doelstelling en niet naar het hoogst mogelijke rendement. Een hoger rendement nastreven kan betekenen dat meer risico wordt geaccepteerd. De doelstelling is geen belofte.",
   },
   {

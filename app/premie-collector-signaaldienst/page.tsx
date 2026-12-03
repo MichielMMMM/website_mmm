@@ -5,21 +5,21 @@ import { MarketingFooter, MarketingHeader } from "@/components/marketing-shell";
 export const metadata: Metadata = {
   title: "Premie Collector – Signaaldienst | Double Digit Strategies",
   description:
-    "Ontdek Premie Collector – Signaaldienst: systematische signalen voor AEX-opties met een doelstelling van gemiddeld 10% tot 14% rendement per jaar.",
+    "Ontdek Premie Collector – Signaaldienst: systematische signalen voor AEX-opties met een doelstelling van gemiddeld 12% tot 16% rendement per jaar.",
 };
 
 const productFacts = [
   { value: "AEX", label: "Opties op de AEX-index" },
   { value: "Circa € 9.000", label: "Indicatieve margin per set posities" },
-  { value: "10% tot 14%", label: "Doelstelling gemiddeld per jaar" },
+  { value: "12% tot 16%", label: "Doelstelling gemiddeld per jaar" },
 ];
 
 const advantages = [
   { title: "Realistisch rendement", description: "Een aantrekkelijke doelstelling met bewust beperkt risico. Niet afhankelijk van één richting van de markt." },
-  { title: "Maximaal flexibel", description: "Geen in- of uitstapkosten. U bepaalt zelf wanneer u stopgezet; er zijn geen extra stopkosten." },
+  { title: "Maximaal flexibel", description: "Geen in- of uitstapkosten. U bepaalt zelf wanneer u stopt; er zijn geen extra stopkosten." },
   { title: "Eenvoudig te volgen", description: "We doen het analyse- en denkwerk. U ontvangt een duidelijke positie en voert deze zelf uit." },
   { title: "Wekelijkse cashflow", description: "Een vaste wekelijkse routine die mogelijk past bij passief inkomen of een aanvullend pensioen." },
-  { title: "Vermogensbelasting", description: "Deel van het belegde vermogen kan binnen box 3 worden belast. Het genoemde fictieve rendement van 1,44% is geen garantie en kan wijzigen." },
+  { title: "Vermogensbelasting", description: "Een deel van het belegde vermogen kan binnen box 3 worden belast. Het genoemde fictieve rendement van 1,44% is geen garantie en kan wijzigen." },
 ];
 
 export default function PremieCollectorSignaaldienstPage() {
@@ -38,7 +38,7 @@ export default function PremieCollectorSignaaldienstPage() {
                 Premie Collector – Signaaldienst
               </h1>
               <h2 className="mt-4 max-w-[680px] font-serif text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#203a57] sm:text-4xl lg:text-[2.8rem]">
-                Streven naar 10% tot 14% gemiddeld rendement per jaar
+                Streven naar 12% tot 16% gemiddeld rendement per jaar
               </h2>
               <p className="mt-5 max-w-[620px] font-serif text-xl leading-7 text-[#203a57] sm:text-2xl sm:leading-8">
                 Een systematische signaaldienst voor opties op de AEX.
@@ -115,7 +115,7 @@ export default function PremieCollectorSignaaldienstPage() {
                   We onderscheiden ons van strategieën die met hoge rendementen van 20% of meer schermen. In de praktijk worden zulke resultaten niet structureel waargemaakt en blijven de daarmee verbonden risico&apos;s vaak onderbelicht.
                 </p>
                 <p>
-                  Alle strategieën zijn gebaseerd op meer dan 25 jaar backtesting. U hoeft zelf geen beleggingskenner te zijn; wij hebben het denkwerk van strategie en uitvoering grotendeels voor u gedaan.
+                  Premie Collector is gebaseerd op meer dan 20 jaar backtesting. U hoeft zelf geen beleggingskenner te zijn; wij hebben het denkwerk van strategie en uitvoering grotendeels voor u gedaan.
                 </p>
               </div>
               <Link
@@ -182,10 +182,7 @@ export default function PremieCollectorSignaaldienstPage() {
               </article>
             </div>
             <p className="mt-5 text-sm leading-6 text-[#52657a]">
-              U heeft een brokerrekening nodig waarmee u opties op de AEX kunt verhandelen.{" "}
-              <Link href="/hoe-het-werkt" className="font-semibold text-[#24475a] underline decoration-[#91b2ac] underline-offset-4">
-                Bekijk alle praktische stappen
-              </Link>.
+              U heeft een brokerrekening nodig waarmee u opties op de AEX kunt verhandelen.
             </p>
           </div>
         </section>

@@ -46,7 +46,7 @@ const principles = [
 ];
 
 const promises = [
-  "Geen snelle rijkdom-belofte",
+  "Geen belofte van snelle rijkdom",
   "Geen voorspellingen over de volgende beursbeweging",
   "Geen focus op rendementen die we niet kunnen onderbouwen",
 ];

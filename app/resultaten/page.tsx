@@ -86,14 +86,14 @@ export default function ResultatenPage() {
         <section className="bg-[#edf4f2]">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-[5.2%] lg:py-16">
             <div>
-              <h2 className="font-serif text-2xl font-medium text-[#102746]">Meer over de strategie?</h2>
-              <p className="mt-2 text-sm text-[#52657a]">Lees hoe Premie Collector – Signaaldienst is opgezet.</p>
+              <h2 className="font-serif text-2xl font-medium text-[#102746]">Interesse in Premie Collector?</h2>
+              <p className="mt-2 text-sm text-[#52657a]">Meld u aan voor de interesselijst van Premie Collector – Signaaldienst.</p>
             </div>
             <Link
-              href="/premie-collector-signaaldienst"
+              href="/aanmelden"
               className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#5b9990] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4b877f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24475a]"
             >
-              Bekijk Premie Collector
+              Plaats op interesselijst
             </Link>
           </div>
         </section>

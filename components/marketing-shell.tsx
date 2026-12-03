@@ -198,14 +198,8 @@ export function MarketingFooter({
           ) : (
             <>
           <Link href="/onze-aanpak" className="transition hover:text-[#172b48]">Onze aanpak</Link>
-          <Link href="/hoe-het-werkt" className="transition hover:text-[#172b48]">Hoe het werkt</Link>
-          <Link href="/resultaten" className="transition hover:text-[#172b48]">Resultaten</Link>
           <Link href="/over-ons" className="transition hover:text-[#172b48]">Over ons</Link>
-          <Link href="/faq" className="transition hover:text-[#172b48]">FAQ</Link>
-          <Link href="/aanmelden" className="transition hover:text-[#172b48]">Aanmelden</Link>
-          <Link href="/contact" className="transition hover:text-[#172b48]">Contact</Link>
-          <Link href="/algemene-voorwaarden" className="transition hover:text-[#172b48]">Algemene voorwaarden</Link>
-          <Link href="/privacyverklaring" className="transition hover:text-[#172b48]">Privacy</Link>
+          <Link href="/aanmelden" className="transition hover:text-[#172b48]">Plaats op interesselijst</Link>
             </>
           )}
           <span className="text-[0.68rem] text-[#8894a3]">© 2026 Double Digit Strategies</span>
