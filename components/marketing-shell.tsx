@@ -183,11 +183,6 @@ export function MarketingFooter({
           ) : (
             <BrandLockup compact={compact} />
           )}
-          {!compact && (
-            <p className="hidden max-w-sm border-l border-[#d5dfdc] pl-5 text-[0.68rem] leading-5 text-[#718095] lg:block">
-              Premie Collector – Signaaldienst: signalen voor opties op de AEX, zelf uit te voeren op uw eigen rekening.
-            </p>
-          )}
         </div>
         <div className={`flex flex-wrap items-center gap-y-2 text-[#6b7b90] ${compact ? "gap-x-4 text-[0.6rem]" : "gap-x-5 text-xs"}`}>
           {home ? (

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Double Digit Strategies | Premie Collector – Signaaldienst",
-  description: "Systematische signalen voor opties op de AEX. U voert transacties zelf uit via uw eigen beleggingsrekening.",
+  description: "Systematische beleggingssignalen. U voert transacties zelf uit via uw eigen beleggingsrekening.",
   applicationName: "Double Digit Strategies",
   authors: [{ name: "Double Digit Strategies" }],
   creator: "Double Digit Strategies",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Double Digit Strategies",
-    description: "Systematische beleggingsstrategieën voor opties op de AEX.",
+    description: "Systematische beleggingsstrategieën.",
     url: siteUrl,
     siteName: "Double Digit Strategies",
     locale: "nl_NL",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Double Digit Strategies",
-    description: "Systematische beleggingsstrategieën voor opties op de AEX.",
+    description: "Systematische beleggingsstrategieën.",
   },
 };
 
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     name: "Double Digit Strategies",
     url: siteUrl,
     description:
-      "Ontwikkelt systematische beleggingsstrategieën en de Premie Collector Signaaldienst AEX.",
+      "Ontwikkelt systematische beleggingsstrategieën en de Premie Collector – Signaaldienst.",
   };
 
   return (
